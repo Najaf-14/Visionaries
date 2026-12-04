@@ -207,7 +207,57 @@ function Messages() {
                 )}
               </span>
             </div>
+            <div className="setting-row">
+              <span className="setting-label">Processing</span>
+              <span className="setting-value">{selectedMessage.status || "Not reported"}</span>
+            </div>
             <pre className="trace-pre">{selectedMessage.content || "No message content was returned."}</pre>
+            <section>
+              <div className="card-heading">
+                <div>
+                  <h3 className="card-title">Extracted facts</h3>
+                  <p className="card-description">Values retain their source wording, evidence, and confidence.</p>
+                </div>
+              </div>
+              {Array.isArray(selectedMessage.extractedFacts) &&
+              selectedMessage.extractedFacts.length > 0 ? (
+                <div className="space-y-3">
+                  {selectedMessage.extractedFacts.map((fact, index) => (
+                    <article
+                      className="rounded-xl border border-[#EAE3E4] p-4"
+                      key={fact.id || index}
+                    >
+                      <p className="text-sm font-semibold text-[#0B0808]">
+                        {fact.resourceName || fact.category || "Reported fact"}:{" "}
+                        {fact.value === null || fact.value === undefined
+                          ? "Unknown"
+                          : `${fact.isApproximate ? "Approximately " : ""}${fact.value}${fact.unit ? ` ${fact.unit}` : ""}`}
+                      </p>
+                      <p className="mt-1 text-xs text-[#756C70]">
+                        {[fact.category, fact.location, fact.source, fact.sourceAuthority]
+                          .filter(Boolean)
+                          .join(" · ") || "Source details unavailable"}
+                      </p>
+                      <p className="mt-2 text-xs text-[#756C70]">
+                        Confidence: {fact.confidence ?? "Unknown"} · Report timestamp:{" "}
+                        {fact.timestamp || "Not provided"}
+                      </p>
+                      {Array.isArray(fact.evidence) && fact.evidence.length > 0 && (
+                        <blockquote className="mt-3 border-l-2 border-[#9F95A6] pl-3 text-sm text-[#62565F]">
+                          {fact.evidence.join(" … ")}
+                        </blockquote>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-[#756C70]">
+                  {selectedMessage.status === "processed"
+                    ? "No extracted facts are linked to this message."
+                    : "Process this message to retrieve extracted facts."}
+                </p>
+              )}
+            </section>
           </div>
         )}
       </Modal>

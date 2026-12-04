@@ -37,6 +37,8 @@ const getBudget = asyncHandler(async (_request, response) => {
     totalBudget: budget.totalAvailable,
     allocatedBudget: budget.totalAllocated,
     remainingBudget: budget.remaining,
+    reportedRequirement: budget.reportedRequirement,
+    requirementUnit: budget.requirementUnit,
     utilization:
       typeof budget.totalAvailable === "number" &&
       budget.totalAvailable > 0 &&

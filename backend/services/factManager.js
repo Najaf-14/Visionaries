@@ -10,6 +10,7 @@ function sourceReference(fact) {
     sourceAuthority: fact.sourceAuthority || null,
     timestamp: fact.timestamp || null,
     confidence: fact.confidence ?? null,
+    isApproximate: fact.isApproximate === true,
     messageId: fact.messageId || null,
     evidence: Array.isArray(fact.evidence) ? fact.evidence : [],
     isCorrection: fact.isCorrection === true,
@@ -51,6 +52,87 @@ function sameReference(first, second) {
   );
 }
 
+function mergeReferences(existingReferences, incomingReference) {
+  const references = Array.isArray(existingReferences) ? [...existingReferences] : [];
+  const index = references.findIndex((reference) =>
+    sameReference(reference, incomingReference),
+  );
+
+  if (index < 0) {
+    references.push(incomingReference);
+    return references;
+  }
+
+  const existing = references[index];
+  const merged = { ...existing };
+  for (const field of ["source", "sourceAuthority", "timestamp", "confidence", "messageId"]) {
+    if (
+      (merged[field] === null || merged[field] === undefined || merged[field] === "") &&
+      incomingReference[field] !== null &&
+      incomingReference[field] !== undefined &&
+      incomingReference[field] !== ""
+    ) {
+      merged[field] = incomingReference[field];
+    }
+  }
+  merged.evidence = [
+    ...new Set([
+      ...(Array.isArray(existing.evidence) ? existing.evidence : []),
+      ...incomingReference.evidence,
+    ]),
+  ];
+  merged.isCorrection =
+    existing.isCorrection === true || incomingReference.isCorrection === true;
+  merged.isOutdated =
+    existing.isOutdated === true || incomingReference.isOutdated === true;
+  merged.isApproximate =
+    existing.isApproximate === true || incomingReference.isApproximate === true;
+  merged.supersedesMessageIds = [
+    ...new Set([
+      ...(Array.isArray(existing.supersedesMessageIds)
+        ? existing.supersedesMessageIds
+        : []),
+      ...incomingReference.supersedesMessageIds,
+    ]),
+  ];
+  references[index] = merged;
+  return references;
+}
+
+function mergeDuplicateFact(duplicate, incomingFact, reference) {
+  if (
+    typeof duplicate.value === "string" &&
+    typeof incomingFact.value === "number" &&
+    /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(duplicate.value.trim()) &&
+    Number(duplicate.value) === incomingFact.value
+  ) {
+    duplicate.value = incomingFact.value;
+  }
+  duplicate.sourceReferences = mergeReferences(
+    duplicate.sourceReferences,
+    reference,
+  );
+  duplicate.evidence = [
+    ...new Set([
+      ...(Array.isArray(duplicate.evidence) ? duplicate.evidence : []),
+      ...(Array.isArray(incomingFact.evidence) ? incomingFact.evidence : []),
+    ]),
+  ];
+  duplicate.isApproximate =
+    duplicate.isApproximate === true || incomingFact.isApproximate === true;
+
+  for (const field of ["source", "sourceAuthority", "timestamp", "confidence", "description"]) {
+    if (
+      (duplicate[field] === null || duplicate[field] === undefined || duplicate[field] === "") &&
+      incomingFact[field] !== null &&
+      incomingFact[field] !== undefined &&
+      incomingFact[field] !== ""
+    ) {
+      duplicate[field] = incomingFact[field];
+    }
+  }
+}
+
 async function getAllFacts(filePath = FACTS_FILE) {
   const facts = await readJSON(filePath, []);
   if (!Array.isArray(facts)) {
@@ -80,10 +162,7 @@ async function addFacts(newFacts, filePath = FACTS_FILE) {
       const reference = sourceReference(fact);
 
       if (duplicate) {
-        const references = duplicate.sourceReferences || [];
-        if (!references.some((item) => sameReference(item, reference))) {
-          duplicate.sourceReferences = [...references, reference];
-        }
+        mergeDuplicateFact(duplicate, fact, reference);
         saved.push(duplicate);
         continue;
       }

@@ -16,6 +16,7 @@ import PageHeader from "../components/layout/PageHeader";
 import DaySelector from "../components/relief/DaySelector";
 import ReliefDayCard from "../components/relief/ReliefDayCard";
 import ResourceCard from "../components/relief/ResourceCard";
+import ResourceTable from "../components/relief/ResourceTable";
 import useReliefPlan from "../hooks/useReliefPlan";
 import useMessages from "../hooks/useMessages";
 
@@ -41,6 +42,45 @@ function ReliefPlan() {
   const plan = reliefData.plan;
   const planAvailable = Array.isArray(plan?.days) && plan.days.length > 0;
   const planDays = Array.isArray(plan?.days) ? plan.days : EMPTY_DAYS;
+  const sourceFactRows = useMemo(
+    () =>
+      (Array.isArray(plan?.sourceFacts) ? plan.sourceFacts : []).map(
+        (fact, index) => {
+          const evidence =
+            Array.isArray(fact.evidence) && fact.evidence.length
+              ? fact.evidence
+              : (fact.sourceReferences || []).flatMap((reference) =>
+                  Array.isArray(reference.evidence) ? reference.evidence : [],
+                );
+          const value =
+            fact.value === null || fact.value === undefined
+              ? "Unknown"
+              : `${fact.isApproximate ? "Approximately " : ""}${fact.value}${fact.unit ? ` ${fact.unit}` : ""}`;
+          return {
+            ...fact,
+            id: fact.id ?? index,
+            fact: fact.resourceName || fact.category || "Reported fact",
+            reportedValue: value,
+            source:
+              [fact.source, fact.sourceAuthority].filter(Boolean).join(" · ") ||
+              "Not reported",
+            sourceMessage:
+              fact.messageId ||
+              (fact.sourceReferences || [])
+                .map((reference) => reference.messageId)
+                .filter(Boolean)
+                .join(", ") ||
+              "Not linked",
+            evidence: evidence.join(" … ") || "No supporting excerpt returned",
+            confidence:
+              fact.confidence === null || fact.confidence === undefined
+                ? "Unknown"
+                : fact.confidence,
+          };
+        },
+      ),
+    [plan],
+  );
   const selectors = useMemo(
     () =>
       Array.from({ length: 5 }, (_, index) => {
@@ -119,6 +159,57 @@ function ReliefPlan() {
             ? plan.planningAssumptions.join(" ")
             : "None reported"}
         </div>
+      )}
+      {planAvailable && (
+        <section className="surface-card">
+          <div className="card-heading">
+            <div>
+              <h2 className="card-title">Source-backed facts</h2>
+              <p className="card-description">
+                These are stored reports used to inform the plan; unresolved conflicts remain visible here and in Conflict review.
+              </p>
+            </div>
+          </div>
+          <ResourceTable
+            columns={[
+              { key: "fact", label: "Reported fact" },
+              { key: "reportedValue", label: "Value" },
+              { key: "location", label: "Location" },
+              { key: "source", label: "Source" },
+              { key: "sourceMessage", label: "Source message" },
+              { key: "evidence", label: "Supporting evidence" },
+              { key: "confidence", label: "Confidence" },
+            ]}
+            rows={sourceFactRows}
+            emptyMessage="No source facts were returned with the current plan."
+          />
+        </section>
+      )}
+      {plan?.validation && (
+        <section className="surface-card">
+          <h2 className="card-title">Plan validation</h2>
+          <p className="card-description">
+            {plan.validation.valid
+              ? "The backend validated this plan."
+              : "The backend has not validated this plan."}
+          </p>
+          {Array.isArray(plan.validation.missingInformation) &&
+            plan.validation.missingInformation.length > 0 && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#62565F]">
+                {plan.validation.missingInformation.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          {Array.isArray(plan.validation.violations) &&
+            plan.validation.violations.length > 0 && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-red-700">
+                {plan.validation.violations.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+        </section>
       )}
 
       <section className="surface-card">

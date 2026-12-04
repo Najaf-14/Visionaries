@@ -39,7 +39,8 @@ function Medical() {
       id: record.id ?? index,
       recordType: record.recordType,
       item: record.name || record.item || record.request || "—",
-      quantity: record.quantity ?? record.available ?? "—",
+      quantity:
+        record.required ?? record.available ?? record.allocated ?? record.value ?? "—",
       location: record.location || record.area || "—",
       priorityLabel: priority,
       status: record.status || "Not reported",
@@ -57,8 +58,20 @@ function Medical() {
       stats={[
         { title: "Medical supplies", value: summary.availableSupplies ?? summary.supplies, icon: Package },
         { title: "Medical teams", value: summary.medicalTeams ?? summary.teams, icon: HeartPulse },
-        { title: "Open requests", value: summary.openRequests ?? summary.requests, icon: Siren },
-        { title: "Activities reported", value: summary.activities, icon: Activity },
+        {
+          title: "Reported medical need",
+          value:
+            typeof summary.required === "number"
+              ? `${summary.requiredIsApproximate ? "≈" : ""}${summary.required.toLocaleString()}`
+              : undefined,
+          unit: summary.requiredUnit,
+          icon: Siren,
+        },
+        {
+          title: "Requirement reports",
+          value: dataLoaded.resources.medical ? requests.length : undefined,
+          icon: Activity,
+        },
       ]}
       columns={[
         { key: "recordType", label: "Record" },

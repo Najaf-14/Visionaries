@@ -47,6 +47,9 @@ function Shelter() {
   const rows = shelters.map((shelter, index) => {
     const capacity = Number(shelter.capacity);
     const occupied = Number(shelter.occupied ?? shelter.occupiedCapacity);
+    const required = Number(
+      shelter.recordType === "requirement" ? shelter.required ?? shelter.value : undefined,
+    );
     const utilization =
       Number.isFinite(capacity) && capacity > 0 && Number.isFinite(occupied)
         ? Math.min(Math.round((occupied / capacity) * 100), 100)
@@ -58,6 +61,9 @@ function Shelter() {
       location: shelter.location || shelter.address || "—",
       shelterType: shelter.type || shelter.shelterType || "—",
       capacity: Number.isFinite(capacity) ? capacity.toLocaleString() : "—",
+      requirement: Number.isFinite(required)
+        ? `${shelter.isApproximate ? "Approximately " : ""}${required.toLocaleString()}${shelter.unit ? ` ${shelter.unit}` : ""}`
+        : "—",
       occupied: Number.isFinite(occupied) ? occupied.toLocaleString() : "—",
       statusLabel: shelter.status || "Not reported",
       utilization,
@@ -73,6 +79,15 @@ function Shelter() {
       onRefresh={() => loadResource("shelter")}
       stats={[
         { title: "Total capacity", value: totals.capacity?.toLocaleString(), icon: BedDouble },
+        {
+          title: "Reported shelter need",
+          value:
+            typeof summary.required === "number"
+              ? `${summary.requiredIsApproximate ? "≈" : ""}${summary.required.toLocaleString()}`
+              : undefined,
+          unit: summary.requiredUnit,
+          icon: Users,
+        },
         { title: "Occupied capacity", value: totals.occupied?.toLocaleString(), icon: Users },
         { title: "Available capacity", value: totals.available?.toLocaleString(), icon: Building2 },
         { title: "Utilization", value: totals.utilization === undefined ? undefined : `${totals.utilization}%`, icon: MapPin },
@@ -82,6 +97,7 @@ function Shelter() {
         { key: "location", label: "Location" },
         { key: "shelterType", label: "Type" },
         { key: "capacity", label: "Capacity" },
+        { key: "requirement", label: "Reported need" },
         { key: "occupied", label: "Occupied" },
         {
           key: "utilization",

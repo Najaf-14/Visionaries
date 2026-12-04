@@ -4,9 +4,9 @@ import {
   AlertTriangle,
   ArrowUpRight,
   CalendarDays,
+  FileText,
   MessageSquareText,
   ShieldCheck,
-  Users,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import OperationalStatus from "../components/dashboard/OperationalStatus";
@@ -98,6 +98,17 @@ function Dashboard() {
       ),
     [conflicts],
   );
+  const extractedFactCount = useMemo(() => {
+    const factIds = new Set();
+    messages.forEach((message, messageIndex) => {
+      (Array.isArray(message.extractedFacts) ? message.extractedFacts : []).forEach(
+        (fact, factIndex) => {
+          factIds.add(fact.id || `${message.id || messageIndex}-fact-${factIndex}`);
+        },
+      );
+    });
+    return factIds.size;
+  }, [messages]);
   const activities = useMemo(() => {
     const messageActivities = messages.map((message, index) => {
       const timestamp =
@@ -157,8 +168,8 @@ function Dashboard() {
       {
         key: "shelter",
         resource: "Shelter",
-        available: ["availableCapacity", "available"],
-        allocated: ["occupiedCapacity", "allocated"],
+        available: ["availableCapacity"],
+        allocated: ["occupiedCapacity"],
       },
       {
         key: "food",
@@ -200,7 +211,6 @@ function Dashboard() {
       .filter((item) => isNumber(item.available) && isNumber(item.allocated));
   }, [reliefData]);
 
-  const volunteerSummary = reliefData.volunteers?.summary || {};
   const modelCalls =
     typeof tokenStats?.totalCalls === "number"
       ? tokenStats.totalCalls
@@ -234,14 +244,10 @@ function Dashboard() {
       color: "mauve",
     },
     {
-      title: "Volunteer assignments",
-      value: isNumber(volunteerSummary.assignedVolunteers)
-        ? volunteerSummary.assignedVolunteers.toLocaleString()
-        : "—",
-      description: reliefLoaded.resources.volunteers
-        ? "Assigned quantity reported by backend"
-        : "Waiting for volunteer data",
-      icon: Users,
+      title: "Extracted facts",
+      value: messagesLoaded ? extractedFactCount.toLocaleString() : "—",
+      description: messagesLoaded ? "Unique facts linked to message sources" : "Waiting for message data",
+      icon: FileText,
       color: "green",
     },
   ];

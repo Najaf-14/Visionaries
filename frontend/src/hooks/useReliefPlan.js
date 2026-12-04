@@ -12,14 +12,6 @@ const resourceRequests = {
   volunteers: reliefService.getVolunteerShifts,
 };
 
-function withoutResourceSummaries(data) {
-  const remaining = { ...data };
-  for (const resource of Object.keys(resourceRequests)) {
-    delete remaining[resource];
-  }
-  return remaining;
-}
-
 function useReliefPlan() {
   const context = useContext(AppContext);
   const [loading, setLoading] = useState(false);
@@ -89,10 +81,7 @@ function useReliefPlan() {
           throw new Error("The backend returned invalid relief plan data.");
         }
         if (mounted.current) {
-          setReliefData((current) => ({
-            ...withoutResourceSummaries(current),
-            plan: result,
-          }));
+          setReliefData((current) => ({ ...current, plan: result }));
           setDataLoaded((current) => ({ ...current, plan: true }));
         }
         return result;

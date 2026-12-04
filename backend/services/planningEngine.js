@@ -26,9 +26,17 @@ function resourceCategory(fact) {
 }
 
 function factNumber(fact) {
-  return typeof fact.value === "number" && Number.isFinite(fact.value)
-    ? fact.value
-    : null;
+  if (typeof fact.value === "number" && Number.isFinite(fact.value)) {
+    return fact.value;
+  }
+  if (
+    typeof fact.value === "string" &&
+    /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(fact.value.trim())
+  ) {
+    const value = Number(fact.value);
+    return Number.isFinite(value) ? value : null;
+  }
+  return null;
 }
 
 function factRole(fact) {
@@ -76,44 +84,6 @@ function filterConflictedFacts(facts, conflicts) {
   });
 }
 
-function splitAcrossDays(total) {
-  if (!Number.isFinite(total)) return Array(DAY_COUNT).fill(null);
-
-  const portion = total / DAY_COUNT;
-  const allocations = Array(DAY_COUNT - 1).fill(portion);
-  allocations.push(total - portion * (DAY_COUNT - 1));
-  return allocations;
-}
-
-function getResourceGroups(facts, category) {
-  const categorized = facts.filter((fact) => resourceCategory(fact) === category);
-  const groups = new Map();
-
-  for (const fact of categorized) {
-    const role = factRole(fact);
-    if (!role) continue;
-
-    const key = JSON.stringify([
-      normalize(fact.location),
-      normalize(fact.resourceName),
-      normalize(fact.unit),
-    ]);
-    if (!groups.has(key)) {
-      groups.set(key, {
-        location: fact.location || null,
-        resourceName: fact.resourceName || null,
-        unit: fact.unit || null,
-        requiredFacts: [],
-        availableFacts: [],
-        allocatedFacts: [],
-      });
-    }
-    groups.get(key)[`${role}Facts`].push(fact);
-  }
-
-  return [...groups.values()];
-}
-
 function sumFactValues(facts, requireUnit = false) {
   if (!facts.length) return null;
   const units = new Set(facts.map((fact) => normalize(fact.unit)));
@@ -130,9 +100,28 @@ function sumFactValues(facts, requireUnit = false) {
     : null;
 }
 
+function unitOf(facts) {
+  const units = new Set(facts.map((fact) => normalize(fact.unit)));
+  return units.size === 1 && !units.has("") ? facts[0].unit : null;
+}
+
 function toResourceReport(fact) {
   const role = factRole(fact);
   const value = factNumber(fact);
+  const sourceReferences =
+    Array.isArray(fact.sourceReferences) && fact.sourceReferences.length
+      ? fact.sourceReferences
+      : [
+          {
+            source: fact.source || null,
+            sourceAuthority: fact.sourceAuthority || null,
+            timestamp: fact.timestamp || null,
+            confidence: fact.confidence ?? null,
+            messageId: fact.messageId || null,
+            evidence: Array.isArray(fact.evidence) ? fact.evidence : [],
+            isApproximate: fact.isApproximate === true,
+          },
+        ];
   return {
     id: fact.id,
     category: fact.category,
@@ -142,12 +131,16 @@ function toResourceReport(fact) {
     description: fact.description || null,
     location: fact.location || null,
     recordType: fact.recordType || "context",
-    value: fact.value,
+    value: value === null ? fact.value : value,
     unit: fact.unit || null,
     source: fact.source || null,
     sourceAuthority: fact.sourceAuthority || null,
     timestamp: fact.timestamp || null,
     confidence: fact.confidence ?? null,
+    isApproximate: fact.isApproximate === true,
+    evidence: Array.isArray(fact.evidence) ? fact.evidence : [],
+    messageId: fact.messageId || null,
+    sourceReferences,
     ...(role === "available" && value !== null ? { available: value } : {}),
     ...(role === "required" && value !== null ? { required: value } : {}),
     ...(role === "allocated" && value !== null ? { allocated: value } : {}),
@@ -182,11 +175,23 @@ async function getResourceOverview(category) {
     required: sumFactValues(requiredFacts, true),
     available: sumFactValues(availableFacts, true),
     allocated: sumFactValues(allocatedFacts, true),
+    requiredUnit: unitOf(requiredFacts),
+    requiredIsApproximate: requiredFacts.some(
+      (fact) => fact.isApproximate === true,
+    ),
+    availableUnit: unitOf(availableFacts),
+    allocatedUnit: unitOf(allocatedFacts),
   };
   const reports = relevantFacts.map(toResourceReport);
   const data = { summary, sourceReports: reports };
 
   if (category === "shelter") {
+    const capacityFacts = relevantFacts.filter((fact) =>
+      /capacity|bed/i.test(
+        `${fact.resourceName || ""} ${fact.category || ""} ${fact.description || ""}`,
+      ),
+    );
+    const totalCapacity = sumFactValues(capacityFacts, true);
     data.shelters = reports.map((report) => ({
       ...report,
       shelterName: report.name,
@@ -199,8 +204,12 @@ async function getResourceOverview(category) {
       occupied: report.allocated,
       status: null,
     }));
-    summary.availableCapacity = summary.available;
+    summary.totalCapacity = totalCapacity;
     summary.occupiedCapacity = summary.allocated;
+    summary.availableCapacity =
+      totalCapacity !== null && summary.occupiedCapacity !== null
+        ? Math.max(totalCapacity - summary.occupiedCapacity, 0)
+        : null;
   } else if (category === "food") {
     data.items = reports.map((report) => ({
       ...report,
@@ -304,70 +313,10 @@ async function getResourceOverview(category) {
   return data;
 }
 
-function createDailyResourceAllocations(facts) {
-  const output = {};
-  const assumptions = new Set();
-
-  for (const category of RESOURCE_CATEGORIES) {
-    const groups = getResourceGroups(facts, category);
-    output[category] = [];
-
-    for (const group of groups) {
-      const requiredTotal = sumFactValues(group.requiredFacts);
-      const availableTotal = sumFactValues(group.availableFacts);
-      const allocatedTotal = sumFactValues(group.allocatedFacts);
-      const requiredByDay = splitAcrossDays(requiredTotal);
-      const availableByDay = splitAcrossDays(availableTotal);
-      const previousAllocationByDay = splitAcrossDays(allocatedTotal);
-
-      for (let dayIndex = 0; dayIndex < DAY_COUNT; dayIndex += 1) {
-        const required = requiredByDay[dayIndex];
-        const available = availableByDay[dayIndex];
-        const allocated =
-          required !== null && available !== null
-            ? Math.min(required, available)
-            : previousAllocationByDay[dayIndex];
-        const shortage =
-          required !== null && allocated !== null
-            ? Math.max(required - allocated, 0)
-            : null;
-
-        output[category][dayIndex] ||= [];
-        output[category][dayIndex].push({
-          location: group.location,
-          resourceName: group.resourceName,
-          unit: group.unit,
-          required,
-          available,
-          allocated,
-          shortage,
-          allocationStatus:
-            required !== null && available !== null
-              ? "calculated_from_verified_totals"
-              : "unknown",
-        });
-      }
-
-      if (requiredTotal !== null && availableTotal !== null) {
-        assumptions.add(
-          "Known resource totals are distributed evenly across the five-day horizon; this is a planning assumption, not a source-reported schedule.",
-        );
-      }
-    }
-  }
-
-  for (const category of RESOURCE_CATEGORIES) {
-    if (output[category].length === 0) {
-      assumptions.add(`No verified ${category} requirement or availability records were available.`);
-    }
-  }
-
-  return { output, assumptions: [...assumptions] };
-}
-
 function makeBudget(facts) {
   const budgetFacts = facts.filter((fact) => resourceCategory(fact) === "budget");
   const availableFacts = budgetFacts.filter((fact) => factRole(fact) === "available");
+  const requiredFacts = budgetFacts.filter((fact) => factRole(fact) === "required");
   const allocatedFacts = budgetFacts.filter((fact) => factRole(fact) === "allocated");
   const totalAvailable = sumFactValues(availableFacts, true);
   const allocations = allocatedFacts.map((fact) => ({
@@ -375,7 +324,11 @@ function makeBudget(facts) {
     amount: factNumber(fact),
     unit: fact.unit || null,
     source: fact.source || null,
+    sourceAuthority: fact.sourceAuthority || null,
     messageId: fact.messageId || null,
+    confidence: fact.confidence ?? null,
+    evidence: Array.isArray(fact.evidence) ? fact.evidence : [],
+    sourceReferences: toResourceReport(fact).sourceReferences,
   }));
   const totalAllocated =
     allocations.length > 0 ? sumFactValues(allocatedFacts, true) : null;
@@ -397,7 +350,10 @@ function makeBudget(facts) {
     currency:
       allBudgetFactsHaveCurrency && currencies.length === 1 ? currencies[0] : null,
     totalAvailable,
+    reportedRequirement: sumFactValues(requiredFacts, true),
+    requirementUnit: unitOf(requiredFacts),
     allocations,
+    sourceReports: budgetFacts.map(toResourceReport),
     totalAllocated,
     remaining:
       totalAvailable !== null && totalAllocated !== null
@@ -406,15 +362,64 @@ function makeBudget(facts) {
   };
 }
 
-async function generateReliefPlan() {
-  const [storedFacts, conflicts] = await Promise.all([
-    getAllFacts(),
-    getConflicts(),
-  ]);
+function createResourceSummary(facts) {
+  return Object.fromEntries(
+    [...RESOURCE_CATEGORIES, "budget"].map((category) => {
+      const reports = facts
+        .filter((fact) => resourceCategory(fact) === category)
+        .map(toResourceReport);
+      const requirements = reports.filter(
+        (fact) => factRole(fact) === "required",
+      );
+      const availability = reports.filter(
+        (fact) => factRole(fact) === "available",
+      );
+      const allocations = reports.filter(
+        (fact) => factRole(fact) === "allocated",
+      );
+      return [
+        category,
+        {
+          reports,
+          requirements,
+          availability,
+          allocations,
+          totals: {
+            required: sumFactValues(requirements, true),
+            requiredUnit: unitOf(requirements),
+            requiredIsApproximate: requirements.some(
+              (fact) => fact.isApproximate === true,
+            ),
+            available: sumFactValues(availability, true),
+            availableUnit: unitOf(availability),
+            allocated: sumFactValues(allocations, true),
+            allocatedUnit: unitOf(allocations),
+          },
+        },
+      ];
+    }),
+  );
+}
+
+function buildReliefPlan(storedFacts, conflicts) {
+  if (!Array.isArray(storedFacts) || !Array.isArray(conflicts)) {
+    throw new TypeError("Relief plan generation requires stored facts and conflicts.");
+  }
+
   const facts = filterConflictedFacts(storedFacts, conflicts);
-  const { output: allocationsByResource, assumptions } =
-    createDailyResourceAllocations(facts);
+  const resourceSummary = createResourceSummary(facts);
   const budget = makeBudget(facts);
+  const planningAssumptions = [
+    "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+  ];
+
+  for (const category of RESOURCE_CATEGORIES) {
+    if (resourceSummary[category].reports.length === 0) {
+      planningAssumptions.push(
+        `No verified ${category} information is available from stored facts.`,
+      );
+    }
+  }
 
   const days = Array.from({ length: DAY_COUNT }, (_, index) => {
     const day = index + 1;
@@ -422,21 +427,19 @@ async function generateReliefPlan() {
       day,
       label: `Day ${day}`,
       date: null,
-      status: "Needs review",
+      status: "Needs information",
       activities: [],
       resources: {},
       allocations: Object.fromEntries(
-        RESOURCE_CATEGORIES.map((category) => [
-          category,
-          allocationsByResource[category][index] || [],
-        ]),
+        RESOURCE_CATEGORIES.map((category) => [category, []]),
       ),
       budget: {
         totalAvailable: budget.totalAvailable,
         plannedAllocation: null,
         remaining: null,
+        currency: budget.currency,
       },
-      assumptions,
+      assumptions: planningAssumptions,
     };
   });
 
@@ -445,16 +448,28 @@ async function generateReliefPlan() {
     generatedAt: new Date().toISOString(),
     horizonDays: DAY_COUNT,
     days,
+    resourceSummary,
+    sourceFacts: storedFacts.map(toResourceReport),
     budget,
-    sourceFactCount: facts.length,
+    sourceFactCount: storedFacts.length,
+    planningFactCount: facts.length,
     unresolvedConflictCount: conflicts.filter(
       (conflict) => conflict.status === "unresolved",
     ).length,
-    planningAssumptions: assumptions,
+    planningAssumptions,
   };
   plan.validation = validatePlan(plan);
   plan.status = plan.validation.valid ? "validated" : "not_validated";
 
+  return plan;
+}
+
+async function generateReliefPlan() {
+  const [storedFacts, conflicts] = await Promise.all([
+    getAllFacts(),
+    getConflicts(),
+  ]);
+  const plan = buildReliefPlan(storedFacts, conflicts);
   await writeJSON(PLAN_FILE, plan);
   return plan;
 }
@@ -493,6 +508,7 @@ async function getBudget() {
 
 module.exports = {
   PLAN_FILE,
+  buildReliefPlan,
   generateReliefPlan,
   getBudget,
   getCurrentPlan,

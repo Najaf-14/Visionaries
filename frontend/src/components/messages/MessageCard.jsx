@@ -28,6 +28,12 @@ function MessageCard({ message, onView }) {
         {message.content}
       </p>
 
+      {Array.isArray(message.extractedFacts) && message.extractedFacts.length > 0 && (
+        <p className="mt-3 text-xs font-medium text-[#4A342F]">
+          {message.extractedFacts.length} linked extracted fact(s)
+        </p>
+      )}
+
       <div className="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-[#EAE3E4]">
         <span className="flex items-center gap-1.5 text-xs text-[#756C70]">
           <Calendar size={14} />

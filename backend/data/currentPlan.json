@@ -1,441 +1,881 @@
 {
-  "id": "plan-1796372654901",
-  "generatedAt": "2026-12-04T08:24:14.901Z",
+  "id": "plan-1796374770121",
+  "generatedAt": "2026-12-04T08:59:30.121Z",
   "horizonDays": 5,
   "days": [
     {
       "day": 1,
       "label": "Day 1",
       "date": null,
-      "status": "Needs review",
+      "status": "Needs information",
       "activities": [],
       "resources": {},
       "allocations": {
-        "shelter": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "shelter",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          },
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "school building",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "food": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "food packages",
-            "unit": "packages",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "medical": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "injured people",
-            "unit": "people",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "transport": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "rescue vehicles",
-            "unit": "vehicles",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
+        "shelter": [],
+        "food": [],
+        "medical": [],
+        "transport": [],
         "volunteers": []
       },
       "budget": {
         "totalAvailable": null,
         "plannedAllocation": null,
-        "remaining": null
+        "remaining": null,
+        "currency": null
       },
       "assumptions": [
-        "No verified volunteers requirement or availability records were available."
+        "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+        "No verified volunteers information is available from stored facts."
       ]
     },
     {
       "day": 2,
       "label": "Day 2",
       "date": null,
-      "status": "Needs review",
+      "status": "Needs information",
       "activities": [],
       "resources": {},
       "allocations": {
-        "shelter": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "shelter",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          },
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "school building",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "food": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "food packages",
-            "unit": "packages",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "medical": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "injured people",
-            "unit": "people",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "transport": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "rescue vehicles",
-            "unit": "vehicles",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
+        "shelter": [],
+        "food": [],
+        "medical": [],
+        "transport": [],
         "volunteers": []
       },
       "budget": {
         "totalAvailable": null,
         "plannedAllocation": null,
-        "remaining": null
+        "remaining": null,
+        "currency": null
       },
       "assumptions": [
-        "No verified volunteers requirement or availability records were available."
+        "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+        "No verified volunteers information is available from stored facts."
       ]
     },
     {
       "day": 3,
       "label": "Day 3",
       "date": null,
-      "status": "Needs review",
+      "status": "Needs information",
       "activities": [],
       "resources": {},
       "allocations": {
-        "shelter": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "shelter",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          },
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "school building",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "food": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "food packages",
-            "unit": "packages",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "medical": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "injured people",
-            "unit": "people",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "transport": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "rescue vehicles",
-            "unit": "vehicles",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
+        "shelter": [],
+        "food": [],
+        "medical": [],
+        "transport": [],
         "volunteers": []
       },
       "budget": {
         "totalAvailable": null,
         "plannedAllocation": null,
-        "remaining": null
+        "remaining": null,
+        "currency": null
       },
       "assumptions": [
-        "No verified volunteers requirement or availability records were available."
+        "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+        "No verified volunteers information is available from stored facts."
       ]
     },
     {
       "day": 4,
       "label": "Day 4",
       "date": null,
-      "status": "Needs review",
+      "status": "Needs information",
       "activities": [],
       "resources": {},
       "allocations": {
-        "shelter": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "shelter",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          },
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "school building",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "food": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "food packages",
-            "unit": "packages",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "medical": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "injured people",
-            "unit": "people",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "transport": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "rescue vehicles",
-            "unit": "vehicles",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
+        "shelter": [],
+        "food": [],
+        "medical": [],
+        "transport": [],
         "volunteers": []
       },
       "budget": {
         "totalAvailable": null,
         "plannedAllocation": null,
-        "remaining": null
+        "remaining": null,
+        "currency": null
       },
       "assumptions": [
-        "No verified volunteers requirement or availability records were available."
+        "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+        "No verified volunteers information is available from stored facts."
       ]
     },
     {
       "day": 5,
       "label": "Day 5",
       "date": null,
-      "status": "Needs review",
+      "status": "Needs information",
       "activities": [],
       "resources": {},
       "allocations": {
-        "shelter": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "shelter",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          },
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "school building",
-            "unit": "families",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "food": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "food packages",
-            "unit": "packages",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "medical": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "injured people",
-            "unit": "people",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
-        "transport": [
-          {
-            "location": "Village Hassan Abdal",
-            "resourceName": "rescue vehicles",
-            "unit": "vehicles",
-            "required": null,
-            "available": null,
-            "allocated": null,
-            "shortage": null,
-            "allocationStatus": "unknown"
-          }
-        ],
+        "shelter": [],
+        "food": [],
+        "medical": [],
+        "transport": [],
         "volunteers": []
       },
       "budget": {
         "totalAvailable": null,
         "plannedAllocation": null,
-        "remaining": null
+        "remaining": null,
+        "currency": null
       },
       "assumptions": [
-        "No verified volunteers requirement or availability records were available."
+        "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+        "No verified volunteers information is available from stored facts."
       ]
+    }
+  ],
+  "resourceSummary": {
+    "shelter": {
+      "reports": [
+        {
+          "id": "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
+          "category": "shelter",
+          "name": "shelter",
+          "resourceName": "shelter",
+          "resourceType": "shelter",
+          "description": "Around 60 families need immediate shelter.",
+          "location": "Village Hassan Abdal",
+          "recordType": "requirement",
+          "value": 60,
+          "unit": "families",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": true,
+          "evidence": [
+            "Around 60 families need immediate shelter."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "Around 60 families need immediate shelter."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": true
+            }
+          ],
+          "required": 60
+        },
+        {
+          "id": "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
+          "category": "shelter",
+          "name": "school building",
+          "resourceName": "school building",
+          "resourceType": "school building",
+          "description": "One school building is available with a capacity of 80 families.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 80,
+          "unit": "families",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "One school building is available with a capacity\nof 80 families."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "One school building is available with a capacity\nof 80 families."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 80
+        }
+      ],
+      "requirements": [
+        {
+          "id": "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
+          "category": "shelter",
+          "name": "shelter",
+          "resourceName": "shelter",
+          "resourceType": "shelter",
+          "description": "Around 60 families need immediate shelter.",
+          "location": "Village Hassan Abdal",
+          "recordType": "requirement",
+          "value": 60,
+          "unit": "families",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": true,
+          "evidence": [
+            "Around 60 families need immediate shelter."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "Around 60 families need immediate shelter."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": true
+            }
+          ],
+          "required": 60
+        }
+      ],
+      "availability": [
+        {
+          "id": "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
+          "category": "shelter",
+          "name": "school building",
+          "resourceName": "school building",
+          "resourceType": "school building",
+          "description": "One school building is available with a capacity of 80 families.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 80,
+          "unit": "families",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "One school building is available with a capacity\nof 80 families."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "One school building is available with a capacity\nof 80 families."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 80
+        }
+      ],
+      "allocations": [],
+      "totals": {
+        "required": 60,
+        "requiredUnit": "families",
+        "requiredIsApproximate": true,
+        "available": 80,
+        "availableUnit": "families",
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "food": {
+      "reports": [
+        {
+          "id": "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
+          "category": "food",
+          "name": "food packages",
+          "resourceName": "food packages",
+          "resourceType": "food packages",
+          "description": "500 food packages are available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 500,
+          "unit": "packages",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "500 food packages."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "500 food packages."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 500
+        }
+      ],
+      "requirements": [],
+      "availability": [
+        {
+          "id": "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
+          "category": "food",
+          "name": "food packages",
+          "resourceName": "food packages",
+          "resourceType": "food packages",
+          "description": "500 food packages are available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 500,
+          "unit": "packages",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "500 food packages."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "500 food packages."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 500
+        }
+      ],
+      "allocations": [],
+      "totals": {
+        "required": null,
+        "requiredUnit": null,
+        "requiredIsApproximate": false,
+        "available": 500,
+        "availableUnit": "packages",
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "medical": {
+      "reports": [
+        {
+          "id": "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
+          "category": "medical",
+          "name": "injured people",
+          "resourceName": "injured people",
+          "resourceType": "medical attention",
+          "description": "20 injured people need medical attention.",
+          "location": "Village Hassan Abdal",
+          "recordType": "requirement",
+          "value": 20,
+          "unit": "people",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "20 injured people need medical attention."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "20 injured people need medical attention."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "required": 20
+        }
+      ],
+      "requirements": [
+        {
+          "id": "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
+          "category": "medical",
+          "name": "injured people",
+          "resourceName": "injured people",
+          "resourceType": "medical attention",
+          "description": "20 injured people need medical attention.",
+          "location": "Village Hassan Abdal",
+          "recordType": "requirement",
+          "value": 20,
+          "unit": "people",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "20 injured people need medical attention."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "20 injured people need medical attention."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "required": 20
+        }
+      ],
+      "availability": [],
+      "allocations": [],
+      "totals": {
+        "required": 20,
+        "requiredUnit": "people",
+        "requiredIsApproximate": false,
+        "available": null,
+        "availableUnit": null,
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "transport": {
+      "reports": [
+        {
+          "id": "fact-74c8aadc-9578-454e-9af1-27605e8d9717",
+          "category": "transport",
+          "name": "rescue vehicles",
+          "resourceName": "rescue vehicles",
+          "resourceType": "rescue vehicles",
+          "description": "2 rescue vehicles are currently available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 2,
+          "unit": "vehicles",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "2 rescue vehicles are currently available."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "2 rescue vehicles are currently available."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 2
+        }
+      ],
+      "requirements": [],
+      "availability": [
+        {
+          "id": "fact-74c8aadc-9578-454e-9af1-27605e8d9717",
+          "category": "transport",
+          "name": "rescue vehicles",
+          "resourceName": "rescue vehicles",
+          "resourceType": "rescue vehicles",
+          "description": "2 rescue vehicles are currently available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 2,
+          "unit": "vehicles",
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "2 rescue vehicles are currently available."
+          ],
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": "Rescue Team",
+              "timestamp": null,
+              "confidence": 0.9,
+              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+              "evidence": [
+                "2 rescue vehicles are currently available."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": [],
+              "isApproximate": false
+            }
+          ],
+          "available": 2
+        }
+      ],
+      "allocations": [],
+      "totals": {
+        "required": null,
+        "requiredUnit": null,
+        "requiredIsApproximate": false,
+        "available": 2,
+        "availableUnit": "vehicles",
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "volunteers": {
+      "reports": [],
+      "requirements": [],
+      "availability": [],
+      "allocations": [],
+      "totals": {
+        "required": null,
+        "requiredUnit": null,
+        "requiredIsApproximate": false,
+        "available": null,
+        "availableUnit": null,
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "budget": {
+      "reports": [],
+      "requirements": [],
+      "availability": [],
+      "allocations": [],
+      "totals": {
+        "required": null,
+        "requiredUnit": null,
+        "requiredIsApproximate": false,
+        "available": null,
+        "availableUnit": null,
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    }
+  },
+  "sourceFacts": [
+    {
+      "id": "fact-d2d26901-59de-4a5d-9efb-4ae7c1dfa159",
+      "category": "population",
+      "name": "affected families",
+      "resourceName": "affected families",
+      "resourceType": "families",
+      "description": "Approximately 150 families are affected by flooding.",
+      "location": "Village Hassan Abdal",
+      "recordType": "context",
+      "value": 150,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": true,
+      "evidence": [
+        "Approximately 150 families are affected by flooding."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "Approximately 150 families are affected by flooding."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": true
+        }
+      ]
+    },
+    {
+      "id": "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
+      "category": "shelter",
+      "name": "shelter",
+      "resourceName": "shelter",
+      "resourceType": "shelter",
+      "description": "Around 60 families need immediate shelter.",
+      "location": "Village Hassan Abdal",
+      "recordType": "requirement",
+      "value": 60,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": true,
+      "evidence": [
+        "Around 60 families need immediate shelter."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "Around 60 families need immediate shelter."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": true
+        }
+      ],
+      "required": 60
+    },
+    {
+      "id": "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
+      "category": "shelter",
+      "name": "school building",
+      "resourceName": "school building",
+      "resourceType": "school building",
+      "description": "One school building is available with a capacity of 80 families.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 80,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "One school building is available with a capacity\nof 80 families."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "One school building is available with a capacity\nof 80 families."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": false
+        }
+      ],
+      "available": 80
+    },
+    {
+      "id": "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
+      "category": "food",
+      "name": "food packages",
+      "resourceName": "food packages",
+      "resourceType": "food packages",
+      "description": "500 food packages are available.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 500,
+      "unit": "packages",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "500 food packages."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "500 food packages."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": false
+        }
+      ],
+      "available": 500
+    },
+    {
+      "id": "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
+      "category": "medical",
+      "name": "injured people",
+      "resourceName": "injured people",
+      "resourceType": "medical attention",
+      "description": "20 injured people need medical attention.",
+      "location": "Village Hassan Abdal",
+      "recordType": "requirement",
+      "value": 20,
+      "unit": "people",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "20 injured people need medical attention."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "20 injured people need medical attention."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": false
+        }
+      ],
+      "required": 20
+    },
+    {
+      "id": "fact-74c8aadc-9578-454e-9af1-27605e8d9717",
+      "category": "transport",
+      "name": "rescue vehicles",
+      "resourceName": "rescue vehicles",
+      "resourceType": "rescue vehicles",
+      "description": "2 rescue vehicles are currently available.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 2,
+      "unit": "vehicles",
+      "source": "Manual entry",
+      "sourceAuthority": "Rescue Team",
+      "timestamp": null,
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "2 rescue vehicles are currently available."
+      ],
+      "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": "Rescue Team",
+          "timestamp": null,
+          "confidence": 0.9,
+          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+          "evidence": [
+            "2 rescue vehicles are currently available."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": [],
+          "isApproximate": false
+        }
+      ],
+      "available": 2
     }
   ],
   "budget": {
     "currency": null,
     "totalAvailable": null,
+    "reportedRequirement": null,
+    "requirementUnit": null,
     "allocations": [],
+    "sourceReports": [],
     "totalAllocated": null,
     "remaining": null
   },
   "sourceFactCount": 6,
+  "planningFactCount": 6,
   "unresolvedConflictCount": 0,
   "planningAssumptions": [
-    "No verified volunteers requirement or availability records were available."
+    "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
+    "No verified volunteers information is available from stored facts."
   ],
   "validation": {
     "valid": false,
     "violations": [],
     "warnings": [
-      "Day 1 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 1 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 1 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 1 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 1 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 1: no verified volunteers allocation records are available.",
-      "Day 2 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 2 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 2 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 2 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 2 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 2: no verified volunteers allocation records are available.",
-      "Day 3 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 3 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 3 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 3 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 3 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 3: no verified volunteers allocation records are available.",
-      "Day 4 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 4 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 4 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 4 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 4 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 4: no verified volunteers allocation records are available.",
-      "Day 5 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 5 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 5 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 5 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 5 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
-      "Day 5: no verified volunteers allocation records are available.",
+      "No verified day-by-day shelter allocation records are available.",
+      "No verified day-by-day food allocation records are available.",
+      "No verified day-by-day medical allocation records are available.",
+      "No verified day-by-day transport allocation records are available.",
+      "No verified day-by-day volunteers allocation records are available.",
       "Available budget total is unknown."
+    ],
+    "missingInformation": [
+      "Day-by-day shelter requirements, availability, and assignments.",
+      "Day-by-day food requirements, availability, and assignments.",
+      "Day-by-day medical requirements, availability, and assignments.",
+      "Day-by-day transport requirements, availability, and assignments.",
+      "Day-by-day volunteers requirements, availability, and assignments.",
+      "Verified operational activities and their scheduled days.",
+      "Verified volunteers requirements, availability, and source records.",
+      "Reported budget amount and currency."
     ]
   },
   "status": "not_validated"

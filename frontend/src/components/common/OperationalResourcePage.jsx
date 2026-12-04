@@ -42,7 +42,12 @@ function OperationalResourcePage({
             title={stat.title}
             value={stat.value ?? "—"}
             unit={stat.unit}
-            description={stat.description || "Awaiting verified records"}
+            description={
+              stat.description ||
+              (stat.value === undefined || stat.value === null
+                ? "No verified value reported"
+                : "Reported by backend")
+            }
             icon={stat.icon}
           />
         ))}

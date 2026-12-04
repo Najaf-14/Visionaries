@@ -12,6 +12,38 @@ function hasValue(value) {
   return value !== null && value !== undefined && value !== "";
 }
 
+function SourceReferences({ title, references }) {
+  if (!Array.isArray(references) || references.length === 0) return null;
+  return (
+    <div className="mt-3">
+      <p className="text-xs font-semibold text-[#4A342F]">{title}</p>
+      <div className="mt-2 space-y-2">
+        {references.map((reference, index) => (
+          <div
+            className="rounded-lg bg-[#F5F1F1] p-3 text-xs text-[#62565F]"
+            key={reference.messageId || `${reference.source || "source"}-${index}`}
+          >
+            <p>
+              {[reference.source || "Unknown source", reference.sourceAuthority]
+                .filter(Boolean)
+                .join(" · ")}
+              {" · Confidence: "}
+              {reference.confidence ?? "Unknown"}
+              {" · Report timestamp: "}
+              {reference.timestamp || "Not provided"}
+            </p>
+            {Array.isArray(reference.evidence) && reference.evidence.length > 0 && (
+              <blockquote className="mt-2 border-l-2 border-[#9F95A6] pl-3">
+                {reference.evidence.join(" … ")}
+              </blockquote>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ConflictLog({ conflicts = [], loading = false }) {
   return (
     <section className="surface-card">
@@ -114,6 +146,14 @@ function ConflictLog({ conflicts = [], loading = false }) {
                     </p>
                   </div>
                 )}
+                <SourceReferences
+                  title="First claim sources"
+                  references={conflict.firstSources}
+                />
+                <SourceReferences
+                  title="Conflicting claim sources"
+                  references={conflict.conflictingSources}
+                />
               </article>
             );
           })}

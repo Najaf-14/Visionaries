@@ -60,6 +60,9 @@ function Food() {
   const rows = items.map((item, index) => {
     const rawQuantity = item.available ?? item.quantity ?? item.inStock;
     const rawAllocated = item.allocated;
+    const rawRequired = item.required ?? (
+      item.recordType === "requirement" ? item.value : undefined
+    );
     const quantity =
       typeof rawQuantity === "number" ? rawQuantity : Number.NaN;
     const allocated =
@@ -73,8 +76,12 @@ function Food() {
     return {
       ...item,
       id: item.id ?? index,
-      category: item.category || item.name || "—",
+      category: item.resourceName || item.name || item.category || "—",
       available: Number.isFinite(quantity) ? quantity.toLocaleString() : "—",
+      required:
+        typeof rawRequired === "number" && Number.isFinite(rawRequired)
+          ? `${item.isApproximate ? "Approximately " : ""}${rawRequired.toLocaleString()}${item.unit ? ` ${item.unit}` : ""}`
+          : "—",
       allocated: Number.isFinite(allocated) ? allocated.toLocaleString() : "—",
       distributionStatus: item.distributionStatus || item.distribution_status || "Not reported",
       stockStatus: status || "Not reported",
@@ -97,6 +104,7 @@ function Food() {
       columns={[
         { key: "category", label: "Category / item" },
         { key: "available", label: "Available" },
+        { key: "required", label: "Reported requirement" },
         { key: "allocated", label: "Allocated" },
         {
           key: "stockStatus",

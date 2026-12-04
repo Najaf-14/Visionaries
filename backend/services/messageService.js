@@ -129,11 +129,35 @@ async function importInitialMessages() {
 
 async function getMessages() {
   await importInitialMessages();
-  const messages = await readJSON(MESSAGES_FILE, []);
+  const [messages, facts] = await Promise.all([
+    readJSON(MESSAGES_FILE, []),
+    factManager.getAllFacts(),
+  ]);
   if (!Array.isArray(messages)) {
     throw new Error("Message storage must contain a JSON array.");
   }
-  return messages;
+  const factsByMessage = new Map();
+  for (const fact of facts) {
+    const messageIds = new Set([
+      fact.messageId,
+      ...(Array.isArray(fact.sourceReferences)
+        ? fact.sourceReferences.map((reference) => reference.messageId)
+        : []),
+    ]);
+    for (const messageId of messageIds) {
+      if (!messageId) continue;
+      if (!factsByMessage.has(messageId)) factsByMessage.set(messageId, []);
+      factsByMessage.get(messageId).push(fact);
+    }
+  }
+
+  return {
+    factCount: facts.length,
+    messages: messages.map((message) => ({
+      ...message,
+      extractedFacts: factsByMessage.get(message.id) || [],
+    })),
+  };
 }
 
 async function submitMessage(input) {

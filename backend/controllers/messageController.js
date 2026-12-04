@@ -2,8 +2,8 @@ const messageService = require("../services/messageService");
 const { asyncHandler, sendSuccess } = require("../utils/http");
 
 const getMessages = asyncHandler(async (_request, response) => {
-  const messages = await messageService.getMessages();
-  return sendSuccess(response, { messages }, "Messages retrieved successfully");
+  const data = await messageService.getMessages();
+  return sendSuccess(response, data, "Messages retrieved successfully");
 });
 
 const submitMessage = asyncHandler(async (request, response) => {

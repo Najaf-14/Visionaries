@@ -33,14 +33,14 @@ function VolunteerShifts() {
   const shiftSummary = useMemo(
     () =>
       VOLUNTEER_SHIFT_TYPES.map((shift) => {
-        const hasRecords = Array.isArray(data?.shifts) || Array.isArray(data?.volunteerShifts);
+        const hasRecords = shifts.length > 0;
         const count = hasRecords
           ? shifts.filter((record) => String(record.shift || record.shiftType || "").toLowerCase() === shift.toLowerCase()).length
           : undefined;
         const Icon = shiftIcons[shift];
         return { shift, count, Icon };
       }),
-    [data, shifts],
+    [shifts],
   );
 
   const rows = records.map((record, index) => ({

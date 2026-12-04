@@ -28,6 +28,9 @@ function Budget() {
     : Array.isArray(data?.allocations)
       ? data.allocations
       : EMPTY_RECORDS;
+  const sourceReports = Array.isArray(data?.sourceReports)
+    ? data.sourceReports
+    : allocations;
   const totals = useMemo(() => {
     const total = numericValue(summary.totalBudget ?? summary.total);
     const allocated = numericValue(summary.allocatedBudget ?? summary.allocated);
@@ -46,10 +49,12 @@ function Budget() {
       amount: numericValue(item.amount ?? item.allocated ?? item.expenditure),
     }))
     .filter((item) => item.category && item.amount !== undefined);
-  const rows = allocations.map((item, index) => ({
+  const rows = sourceReports.map((item, index) => ({
     ...item,
     id: item.id ?? index,
     category: item.category || item.name || "—",
+    recordType: item.recordType || "allocation",
+    reportedDisplay: formatCurrency(item.value, currency),
     allocatedDisplay: formatCurrency(item.allocated ?? item.amount, currency),
     spentDisplay: formatCurrency(item.spent ?? item.expenditure, currency),
     remainingDisplay: formatCurrency(item.remaining, currency),
@@ -71,6 +76,8 @@ function Budget() {
       ]}
       columns={[
         { key: "category", label: "Category" },
+        { key: "recordType", label: "Record" },
+        { key: "reportedDisplay", label: "Reported amount" },
         { key: "allocatedDisplay", label: `Allocated${currency ? ` (${currency})` : ""}` },
         { key: "spentDisplay", label: "Recorded expenditure" },
         { key: "remainingDisplay", label: "Remaining" },

@@ -15,17 +15,34 @@ function Transport() {
   const data = reliefData.transport;
   const vehicles = Array.isArray(data?.vehicles) ? data.vehicles : EMPTY_RECORDS;
   const routes = Array.isArray(data?.routes) ? data.routes : EMPTY_RECORDS;
+  const sourceReports = Array.isArray(data?.sourceReports)
+    ? data.sourceReports
+    : EMPTY_RECORDS;
   const records = useMemo(
-    () => [
-      ...vehicles.map((vehicle) => ({ ...vehicle, recordType: "Vehicle" })),
-      ...routes.map((route) => ({ ...route, recordType: "Route" })),
-    ],
-    [vehicles, routes],
+    () =>
+      sourceReports.length
+        ? sourceReports.map((report) => ({
+            ...report,
+            recordType:
+              report.recordType === "available_resource"
+                ? "Available resource"
+                : report.recordType === "requirement"
+                  ? "Requirement"
+                  : report.recordType === "allocation"
+                    ? "Allocation"
+                    : report.recordType || "Reported fact",
+          }))
+        : [
+            ...vehicles.map((vehicle) => ({ ...vehicle, recordType: "Vehicle" })),
+            ...routes.map((route) => ({ ...route, recordType: "Route" })),
+          ],
+    [sourceReports, vehicles, routes],
   );
   const summary = data?.summary || {};
 
   const rows = records.map((record, index) => {
     const status = record.status || record.availability || "Not reported";
+    const quantity = record.available ?? record.required ?? record.allocated ?? record.value;
     return {
       ...record,
       id: record.id ?? index,
@@ -35,6 +52,10 @@ function Transport() {
       destination: record.destination || record.deliveryLocation || "—",
       driver: record.driver || record.driverName || "—",
       assignment: record.assignment || record.assignedTo || "—",
+      quantity:
+        typeof quantity === "number" && Number.isFinite(quantity)
+          ? `${quantity.toLocaleString()}${record.unit ? ` ${record.unit}` : ""}`
+          : "—",
       routeStatus: status,
     };
   });
@@ -61,6 +82,7 @@ function Transport() {
       columns={[
         { key: "recordType", label: "Record" },
         { key: "vehicle", label: "Vehicle" },
+        { key: "quantity", label: "Reported quantity" },
         { key: "route", label: "Route" },
         { key: "destination", label: "Delivery location" },
         { key: "driver", label: "Driver" },

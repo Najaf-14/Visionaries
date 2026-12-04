@@ -13,9 +13,24 @@ function parseJSONResponse(text) {
   }
 }
 
-function quoteAppears(content, quote) {
-  const normalize = (value) => String(value).toLowerCase().replace(/\s+/g, " ").trim();
-  return Boolean(quote && normalize(content).includes(normalize(quote)));
+function quotePattern(quote) {
+  const words = String(quote || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  const escaped = words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(escaped.join("\\s+"), "i");
+}
+
+function extractEvidence(content, quote) {
+  const pattern = quotePattern(quote);
+  return pattern?.exec(content)?.[0] || null;
+}
+
+function normalizeValue(value) {
+  if (typeof value !== "string") return value;
+  const normalized = value.trim();
+  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized)) return value;
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : value;
 }
 
 function normalizeFact(fact, knownMessages) {
@@ -45,17 +60,26 @@ function normalizeFact(fact, knownMessages) {
       ? null
       : Number(fact.confidence);
   const content = message.content;
-  const evidence = Array.isArray(fact.evidence)
-    ? fact.evidence
-        .filter((item) => typeof item === "string" && quoteAppears(content, item))
-        .slice(0, 8)
-    : [];
+  const evidenceCandidates =
+    typeof fact.evidence === "string"
+      ? [fact.evidence]
+      : Array.isArray(fact.evidence)
+        ? fact.evidence
+        : [];
+  const evidence = [
+    ...new Set(
+      evidenceCandidates
+        .filter((item) => typeof item === "string")
+        .map((item) => extractEvidence(content, item))
+        .filter(Boolean),
+    ),
+  ].slice(0, 8);
   const candidateTimestamp =
     typeof fact.timestamp === "string" ? fact.timestamp.trim() : "";
   const timestamp =
-    candidateTimestamp && quoteAppears(content, candidateTimestamp) &&
+    candidateTimestamp && extractEvidence(content, candidateTimestamp) &&
     !Number.isNaN(Date.parse(candidateTimestamp))
-      ? new Date(candidateTimestamp).toISOString()
+      ? candidateTimestamp
       : null;
   const candidateSource =
     typeof fact.source === "string" ? fact.source.trim() : "";
@@ -87,19 +111,26 @@ function normalizeFact(fact, knownMessages) {
       typeof fact.resourceName === "string"
         ? fact.resourceName.trim() || null
         : null,
-    value: fact.value,
+    value: normalizeValue(fact.value),
     unit: typeof fact.unit === "string" ? fact.unit.trim() || null : null,
     source:
       message.source ||
-      (candidateSource && quoteAppears(content, candidateSource)
+      (candidateSource && extractEvidence(content, candidateSource)
         ? candidateSource.slice(0, 300)
         : null),
     sourceAuthority:
       message.sourceAuthority ||
-      (candidateAuthority && quoteAppears(content, candidateAuthority)
+      (candidateAuthority && extractEvidence(content, candidateAuthority)
         ? candidateAuthority.slice(0, 100)
         : null),
     timestamp,
+    isApproximate:
+      fact.isApproximate === true ||
+      evidence.some((item) =>
+        /\b(about|around|approximately|approx\.?|roughly|nearly|estimated?|estimate|circa)\b/i.test(
+          item,
+        ),
+      ),
     confidence:
       confidence !== null &&
       Number.isFinite(confidence) &&
@@ -152,12 +183,13 @@ async function extractFacts(messages) {
     "Never infer a location, quantity, unit, date, authority, or other fact that is not stated.",
     "Use null for missing values and preserve uncertainty. Do not convert approximate values to exact values.",
     "Return only valid JSON with this shape: {\"facts\":[...]}.",
-    "Each fact must include: messageId, category, resourceType, recordType, location, resourceName, value, unit, source, sourceAuthority, timestamp, confidence, description, evidence, isCorrection, isOutdated, supersedesMessageIds.",
+    "Each fact must include: messageId, category, resourceType, recordType, location, resourceName, value, unit, source, sourceAuthority, timestamp, confidence, description, evidence, isApproximate, isCorrection, isOutdated, supersedesMessageIds.",
     "Use recordType requirement for needs, available_resource for known supply/capacity, allocation for already assigned resources, otherwise context. Represent corrections with isCorrection while preserving the underlying resource recordType.",
     "Categories should describe the resource or subject, such as shelter, food, medical, transport, budget, volunteers, population, or access.",
     "Copy the event/report timestamp exactly as stated in the content, not server receipt time. Use null when absent; do not infer or normalize it.",
     "Confidence must be a number from 0 to 1 reflecting only the source and wording evidence, or null if it cannot be assessed.",
-    "A source authority is official only when the message identifies an official source. Do not infer identity or authority from writing style. Evidence must quote exact source text.",
+    "Set isApproximate true for quantities qualified by words such as about, around, or approximately. Preserve the numeric value but do not treat it as exact.",
+    "A source authority is official only when the message identifies an official source. Do not infer identity or authority from writing style. Evidence must be exact source text, preferably as an array of quoted excerpts.",
     "Messages:",
     JSON.stringify(input),
   ].join("\n");
@@ -173,4 +205,4 @@ async function extractFacts(messages) {
   return rawFacts.map((fact) => normalizeFact(fact, knownMessages));
 }
 
-module.exports = { extractFacts, parseJSONResponse };
+module.exports = { extractFacts, normalizeFact, parseJSONResponse };
