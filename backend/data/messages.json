@@ -1,0 +1,33 @@
+[
+  {
+    "id": "message-7529ed9a-f50b-479c-97ac-7ed6d8a5e882",
+    "content": "Hi",
+    "source": "Email",
+    "sender": "Najaf",
+    "sourceAuthority": null,
+    "receivedAt": "2026-12-04T08:18:10.275Z",
+    "status": "processed",
+    "ingestionKey": null,
+    "processedAt": "2026-12-04T08:24:14.862Z",
+    "factIds": []
+  },
+  {
+    "id": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+    "content": "Emergency report from Rescue Team:\n\nLocation: Village Hassan Abdal\n\nApproximately 150 families are affected by flooding.\nAround 60 families need immediate shelter.\nOne school building is available with a capacity\nof 80 families.\n\nFood supplies available:\n500 food packages.\n\nMedical team reports:\n20 injured people need medical attention.\n\nTransport:\n2 rescue vehicles are currently available.",
+    "source": "Manual entry",
+    "sender": "Najaf",
+    "sourceAuthority": null,
+    "receivedAt": "2026-12-04T08:21:10.229Z",
+    "status": "processed",
+    "ingestionKey": null,
+    "processedAt": "2026-12-04T08:24:14.862Z",
+    "factIds": [
+      "fact-d2d26901-59de-4a5d-9efb-4ae7c1dfa159",
+      "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
+      "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
+      "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
+      "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
+      "fact-74c8aadc-9578-454e-9af1-27605e8d9717"
+    ]
+  }
+]

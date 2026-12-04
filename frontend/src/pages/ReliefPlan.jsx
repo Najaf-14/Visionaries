@@ -1,0 +1,221 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  CalendarDays,
+  HeartPulse,
+  House,
+  PackageOpen,
+  Truck,
+  Users,
+  Download,
+  Info,
+} from "lucide-react";
+import Button from "../components/common/Button";
+import EmptyState from "../components/common/EmptyState";
+import Loader from "../components/common/Loader";
+import PageHeader from "../components/layout/PageHeader";
+import DaySelector from "../components/relief/DaySelector";
+import ReliefDayCard from "../components/relief/ReliefDayCard";
+import ResourceCard from "../components/relief/ResourceCard";
+import useReliefPlan from "../hooks/useReliefPlan";
+import useMessages from "../hooks/useMessages";
+
+const resourceTypes = [
+  { key: "shelter", label: "Shelter", icon: House },
+  { key: "food", label: "Food & supplies", icon: PackageOpen },
+  { key: "medical", label: "Medical", icon: HeartPulse },
+  { key: "transport", label: "Transport", icon: Truck },
+  { key: "volunteers", label: "Volunteers", icon: Users },
+];
+const EMPTY_DAYS = [];
+
+function ReliefPlan() {
+  const { reliefData, dataLoaded, loading, error, loadPlan, generatePlan } = useReliefPlan();
+  const { messages, messagesLoaded, loading: messageLoading, error: messageError, loadMessages } = useMessages();
+  useEffect(() => {
+    if (!dataLoaded.plan) void loadPlan();
+    if (!messagesLoaded) void loadMessages();
+  }, [dataLoaded.plan, loadMessages, loadPlan, messagesLoaded]);
+
+  const [selectedDay, setSelectedDay] = useState(1);
+  const [actionError, setActionError] = useState("");
+  const plan = reliefData.plan;
+  const planAvailable = Array.isArray(plan?.days) && plan.days.length > 0;
+  const planDays = Array.isArray(plan?.days) ? plan.days : EMPTY_DAYS;
+  const selectors = useMemo(
+    () =>
+      Array.from({ length: 5 }, (_, index) => {
+        const dayNumber = index + 1;
+        const record = planDays.find(
+          (day) => Number(day.day ?? day.dayNumber ?? day.day_number) === dayNumber,
+        );
+        return {
+          day: dayNumber,
+          label: record?.label || `Day ${dayNumber}`,
+          date: record?.date,
+        };
+      }),
+    [planDays],
+  );
+  const selectedRecord = planDays.find(
+    (day) => Number(day.day ?? day.dayNumber ?? day.day_number) === selectedDay,
+  );
+
+  const handleGenerate = async () => {
+    setActionError("");
+    try {
+      await generatePlan();
+    } catch (requestError) {
+      setActionError(requestError.message);
+    }
+  };
+
+  const exportPlan = () => {
+    if (!plan) return;
+    const blob = new Blob([JSON.stringify(plan, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "relief-plan.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="page-content">
+      <PageHeader
+        eyebrow="Response coordination"
+        title="Five-day relief plan"
+        description="Review a day-by-day plan built from verified incoming reports and available resources."
+        actionLabel="Generate plan"
+        onAction={handleGenerate}
+        loading={loading}
+      />
+
+      {(error || actionError) && (
+        <p className="inline-error" role="alert">{actionError || error || messageError}</p>
+      )}
+      {messageError && !error && !actionError && (
+        <p className="inline-error" role="alert">{messageError}</p>
+      )}
+      <div className="data-notice">
+        <Info size={15} />
+        No activities or allocations are pre-filled. The plan is populated only from backend-verified information.
+      </div>
+      {planAvailable && (
+        <div className="data-notice">
+          Plan status: {plan.status || "Not reported"} · Source facts:{" "}
+          {typeof plan.sourceFactCount === "number"
+            ? plan.sourceFactCount.toLocaleString()
+            : "Unknown"}
+          {plan.validation?.warnings?.length
+            ? ` · ${plan.validation.warnings.length} validation warning(s)`
+            : ""}
+        </div>
+      )}
+      {planAvailable && Array.isArray(plan.planningAssumptions) && (
+        <div className="data-notice">
+          Planning assumptions:{" "}
+          {plan.planningAssumptions.length
+            ? plan.planningAssumptions.join(" ")
+            : "None reported"}
+        </div>
+      )}
+
+      <section className="surface-card">
+        <div className="card-heading">
+          <div>
+            <h2 className="card-title">Planning horizon</h2>
+            <p className="card-description">Select a day to inspect its confirmed activities and allocations.</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            icon={Download}
+            disabled={!planAvailable}
+            onClick={exportPlan}
+            title={!planAvailable ? "There is no generated plan to export yet" : "Download the current plan as JSON"}
+          >
+            Export plan
+          </Button>
+        </div>
+        <DaySelector days={selectors} selectedDay={selectedDay} onSelect={setSelectedDay} />
+      </section>
+
+      {loading && !planAvailable ? (
+        <Loader message="Loading the current relief plan..." />
+      ) : selectedRecord ? (
+        <ReliefDayCard
+          day={selectedRecord.label || `Day ${selectedDay}`}
+          date={selectedRecord.date}
+          activities={Array.isArray(selectedRecord.activities) ? selectedRecord.activities : []}
+          status={selectedRecord.status || "Pending"}
+        />
+      ) : (
+        <EmptyState
+          title={`Day ${selectedDay} has no plan data`}
+          description="Load or generate a plan from verified backend information to see scheduled activities."
+          icon={CalendarDays}
+        />
+      )}
+
+      <section>
+        <div className="card-heading">
+          <div>
+            <h2 className="card-title">Resource allocation</h2>
+            <p className="card-description">Availability is shown only when supplied by the backend.</p>
+          </div>
+        </div>
+        <div className="kpi-grid">
+          {resourceTypes.map(({ key, label, icon }) => {
+            const allocations = selectedRecord?.allocations?.[key];
+            const hasRecords = Array.isArray(allocations) && allocations.length > 0;
+            const units = hasRecords
+              ? new Set(allocations.map((item) => item.unit || ""))
+              : new Set();
+            const hasKnownTotals =
+              hasRecords &&
+              units.size === 1 &&
+              allocations.every(
+                (item) =>
+                  typeof item.allocated === "number" &&
+                  Number.isFinite(item.allocated),
+              );
+            const allocated = hasKnownTotals
+              ? allocations.reduce((total, item) => total + item.allocated, 0)
+              : undefined;
+            const unit = hasKnownTotals ? allocations[0].unit || undefined : undefined;
+            return (
+              <ResourceCard
+                key={key}
+                title={label}
+                value={allocated ?? "—"}
+                unit={unit}
+                description={
+                  hasKnownTotals
+                    ? `${allocations.length} source allocation record(s)`
+                    : hasRecords
+                      ? "Allocation total is unknown or uses mixed units"
+                      : "No allocation records returned"
+                }
+                icon={icon}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <p className="text-xs text-[#756C70]">
+        {messagesLoaded
+          ? `${messages.length.toLocaleString()} messages are available in this workspace.`
+          : messageLoading
+            ? "Loading messages..."
+            : "Message records have not loaded."}
+      </p>
+      <Button variant="outline" onClick={loadPlan} loading={loading}>
+        Refresh existing plan
+      </Button>
+    </div>
+  );
+}
+
+export default ReliefPlan;

@@ -1,0 +1,442 @@
+{
+  "id": "plan-1796372654901",
+  "generatedAt": "2026-12-04T08:24:14.901Z",
+  "horizonDays": 5,
+  "days": [
+    {
+      "day": 1,
+      "label": "Day 1",
+      "date": null,
+      "status": "Needs review",
+      "activities": [],
+      "resources": {},
+      "allocations": {
+        "shelter": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "shelter",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          },
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "school building",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "food": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "food packages",
+            "unit": "packages",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "medical": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "injured people",
+            "unit": "people",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "transport": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "rescue vehicles",
+            "unit": "vehicles",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "volunteers": []
+      },
+      "budget": {
+        "totalAvailable": null,
+        "plannedAllocation": null,
+        "remaining": null
+      },
+      "assumptions": [
+        "No verified volunteers requirement or availability records were available."
+      ]
+    },
+    {
+      "day": 2,
+      "label": "Day 2",
+      "date": null,
+      "status": "Needs review",
+      "activities": [],
+      "resources": {},
+      "allocations": {
+        "shelter": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "shelter",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          },
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "school building",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "food": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "food packages",
+            "unit": "packages",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "medical": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "injured people",
+            "unit": "people",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "transport": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "rescue vehicles",
+            "unit": "vehicles",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "volunteers": []
+      },
+      "budget": {
+        "totalAvailable": null,
+        "plannedAllocation": null,
+        "remaining": null
+      },
+      "assumptions": [
+        "No verified volunteers requirement or availability records were available."
+      ]
+    },
+    {
+      "day": 3,
+      "label": "Day 3",
+      "date": null,
+      "status": "Needs review",
+      "activities": [],
+      "resources": {},
+      "allocations": {
+        "shelter": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "shelter",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          },
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "school building",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "food": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "food packages",
+            "unit": "packages",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "medical": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "injured people",
+            "unit": "people",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "transport": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "rescue vehicles",
+            "unit": "vehicles",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "volunteers": []
+      },
+      "budget": {
+        "totalAvailable": null,
+        "plannedAllocation": null,
+        "remaining": null
+      },
+      "assumptions": [
+        "No verified volunteers requirement or availability records were available."
+      ]
+    },
+    {
+      "day": 4,
+      "label": "Day 4",
+      "date": null,
+      "status": "Needs review",
+      "activities": [],
+      "resources": {},
+      "allocations": {
+        "shelter": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "shelter",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          },
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "school building",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "food": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "food packages",
+            "unit": "packages",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "medical": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "injured people",
+            "unit": "people",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "transport": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "rescue vehicles",
+            "unit": "vehicles",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "volunteers": []
+      },
+      "budget": {
+        "totalAvailable": null,
+        "plannedAllocation": null,
+        "remaining": null
+      },
+      "assumptions": [
+        "No verified volunteers requirement or availability records were available."
+      ]
+    },
+    {
+      "day": 5,
+      "label": "Day 5",
+      "date": null,
+      "status": "Needs review",
+      "activities": [],
+      "resources": {},
+      "allocations": {
+        "shelter": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "shelter",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          },
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "school building",
+            "unit": "families",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "food": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "food packages",
+            "unit": "packages",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "medical": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "injured people",
+            "unit": "people",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "transport": [
+          {
+            "location": "Village Hassan Abdal",
+            "resourceName": "rescue vehicles",
+            "unit": "vehicles",
+            "required": null,
+            "available": null,
+            "allocated": null,
+            "shortage": null,
+            "allocationStatus": "unknown"
+          }
+        ],
+        "volunteers": []
+      },
+      "budget": {
+        "totalAvailable": null,
+        "plannedAllocation": null,
+        "remaining": null
+      },
+      "assumptions": [
+        "No verified volunteers requirement or availability records were available."
+      ]
+    }
+  ],
+  "budget": {
+    "currency": null,
+    "totalAvailable": null,
+    "allocations": [],
+    "totalAllocated": null,
+    "remaining": null
+  },
+  "sourceFactCount": 6,
+  "unresolvedConflictCount": 0,
+  "planningAssumptions": [
+    "No verified volunteers requirement or availability records were available."
+  ],
+  "validation": {
+    "valid": false,
+    "violations": [],
+    "warnings": [
+      "Day 1 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 1 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 1 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 1 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 1 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 1: no verified volunteers allocation records are available.",
+      "Day 2 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 2 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 2 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 2 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 2 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 2: no verified volunteers allocation records are available.",
+      "Day 3 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 3 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 3 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 3 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 3 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 3: no verified volunteers allocation records are available.",
+      "Day 4 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 4 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 4 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 4 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 4 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 4: no verified volunteers allocation records are available.",
+      "Day 5 shelter allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 5 shelter allocation 2 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 5 food allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 5 medical allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 5 transport allocation 1 (Village Hassan Abdal): allocation is unknown and cannot be validated.",
+      "Day 5: no verified volunteers allocation records are available.",
+      "Available budget total is unknown."
+    ]
+  },
+  "status": "not_validated"
+}
