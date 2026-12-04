@@ -32,14 +32,22 @@ function Budget() {
     ? data.sourceReports
     : allocations;
   const totals = useMemo(() => {
-    const total = numericValue(summary.totalBudget ?? summary.total);
-    const allocated = numericValue(summary.allocatedBudget ?? summary.allocated);
+    const total = numericValue(summary.totalBudget);
+    const allocated = numericValue(summary.allocatedBudget);
     const remaining =
-      numericValue(summary.remainingBudget ?? summary.remaining) ??
-      (total !== undefined && allocated !== undefined ? total - allocated : undefined);
+      summary.remainingBudget !== undefined
+        ? numericValue(summary.remainingBudget)
+        : summary.remaining !== undefined
+          ? numericValue(summary.remaining)
+          : total !== undefined && allocated !== undefined
+            ? total - allocated
+            : undefined;
     const utilization =
-      numericValue(summary.utilization) ??
-      (total > 0 && allocated !== undefined ? Math.round((allocated / total) * 100) : undefined);
+      summary.utilization !== undefined
+        ? numericValue(summary.utilization)
+        : total > 0 && allocated !== undefined
+          ? Math.round((allocated / total) * 100)
+          : undefined;
     return { total, allocated, remaining, utilization };
   }, [summary]);
 
@@ -53,12 +61,15 @@ function Budget() {
     ...item,
     id: item.id ?? index,
     category: item.category || item.name || "—",
-    recordType: item.recordType || "allocation",
+    recordType: item.recordType || "Reported fact",
     reportedDisplay: formatCurrency(item.value, currency),
     allocatedDisplay: formatCurrency(item.allocated ?? item.amount, currency),
     spentDisplay: formatCurrency(item.spent ?? item.expenditure, currency),
     remainingDisplay: formatCurrency(item.remaining, currency),
     source: item.source || "Not reported",
+    evidence: Array.isArray(item.evidence) && item.evidence.length
+      ? item.evidence.join(" — ")
+      : "Not reported",
   }));
 
   return (
@@ -71,6 +82,7 @@ function Budget() {
       stats={[
         { title: "Total available budget", value: formatCurrency(totals.total, currency), icon: Banknote },
         { title: "Allocated budget", value: formatCurrency(totals.allocated, currency), icon: Wallet },
+        { title: "Reported requirement", value: formatCurrency(summary.reportedRequirement, summary.requirementUnit || currency), icon: CircleDollarSign },
         { title: "Remaining budget", value: formatCurrency(totals.remaining, currency), icon: CircleDollarSign },
         { title: "Budget utilization", value: totals.utilization === undefined ? undefined : `${totals.utilization}%`, icon: ChartNoAxesCombined },
       ]}
@@ -82,6 +94,7 @@ function Budget() {
         { key: "spentDisplay", label: "Recorded expenditure" },
         { key: "remainingDisplay", label: "Remaining" },
         { key: "source", label: "Source" },
+        { key: "evidence", label: "Evidence" },
       ]}
       rows={rows}
       emptyMessage="No verified budget or expenditure records are available."

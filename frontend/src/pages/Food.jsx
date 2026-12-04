@@ -83,8 +83,16 @@ function Food() {
           ? `${item.isApproximate ? "Approximately " : ""}${rawRequired.toLocaleString()}${item.unit ? ` ${item.unit}` : ""}`
           : "—",
       allocated: Number.isFinite(allocated) ? allocated.toLocaleString() : "—",
+      sourceEvidence: [
+        item.source,
+        ...(Array.isArray(item.evidence) ? item.evidence : []),
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Not reported",
       distributionStatus: item.distributionStatus || item.distribution_status || "Not reported",
-      stockStatus: status || "Not reported",
+      stockStatus: item.conflictStatus
+        ? "Conflicting report"
+        : status || "Not reported",
     };
   });
 
@@ -97,8 +105,11 @@ function Food() {
       onRefresh={() => loadResource("food")}
       stats={[
         { title: "Food packages", value: summary.foodPackages ?? summary.packageCount, icon: Boxes },
+        { title: "Reported requirement", value: summary.requiredPackages, unit: summary.requiredUnit, icon: PackageCheck },
         { title: "Available stock", value: summary.availableStock, unit: summary.unit, icon: PackageOpen },
         { title: "Allocated supplies", value: summary.allocatedSupplies ?? summary.allocated, unit: summary.unit, icon: PackageCheck },
+        { title: "Remaining stock", value: summary.remainingStock, unit: summary.unit, icon: PackageOpen },
+        { title: "Established shortage", value: summary.shortage, unit: summary.shortageUnit, icon: Truck },
         { title: "Distributions", value: summary.distributions ?? summary.distributionCount, icon: Truck },
       ]}
       columns={[
@@ -106,11 +117,12 @@ function Food() {
         { key: "available", label: "Available" },
         { key: "required", label: "Reported requirement" },
         { key: "allocated", label: "Allocated" },
+        { key: "sourceEvidence", label: "Source / evidence" },
         {
           key: "stockStatus",
           label: "Stock",
           render: (value) => (
-            <Badge variant={value === "Low stock" ? "warning" : value === "Not reported" ? "default" : "success"}>
+            <Badge variant={value === "Low stock" || value === "Conflicting report" ? "warning" : value === "Not reported" ? "default" : "success"}>
               {value}
             </Badge>
           ),

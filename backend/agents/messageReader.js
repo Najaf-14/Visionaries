@@ -129,10 +129,11 @@ function normalizeFact(fact, knownMessages) {
     value: normalizeValue(fact.value),
     unit: typeof fact.unit === "string" ? fact.unit.trim() || null : null,
     source:
-      message.source ||
       (candidateSource && extractEvidence(content, candidateSource)
         ? candidateSource.slice(0, 300)
-        : null),
+        : null) ||
+      message.source ||
+      null,
     sourceAuthority:
       message.sourceAuthority ||
       (candidateAuthority && extractEvidence(content, candidateAuthority)

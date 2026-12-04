@@ -16,14 +16,17 @@ function Medical() {
   const supplies = Array.isArray(data?.supplies) ? data.supplies : EMPTY_RECORDS;
   const teams = Array.isArray(data?.teams) ? data.teams : EMPTY_RECORDS;
   const requests = Array.isArray(data?.requests) ? data.requests : EMPTY_RECORDS;
-  const records = useMemo(
-    () => [
-      ...supplies.map((item) => ({ ...item, recordType: "Supply" })),
-      ...teams.map((item) => ({ ...item, recordType: "Team" })),
-      ...requests.map((item) => ({ ...item, recordType: "Request" })),
-    ],
-    [supplies, teams, requests],
-  );
+  const sourceReports = Array.isArray(data?.sourceReports)
+    ? data.sourceReports
+    : EMPTY_RECORDS;
+  const records = useMemo(() => {
+    if (sourceReports.length) return sourceReports;
+    const uniqueRecords = new Map();
+    [...supplies, ...teams, ...requests].forEach((record, index) => {
+      uniqueRecords.set(record.id || `${record.name || record.category}-${index}`, record);
+    });
+    return [...uniqueRecords.values()];
+  }, [sourceReports, supplies, teams, requests]);
   const summary = data?.summary || {};
 
   const rows = records.map((record, index) => {
@@ -37,13 +40,39 @@ function Medical() {
     return {
       ...record,
       id: record.id ?? index,
-      recordType: record.recordType,
-      item: record.name || record.item || record.request || "—",
-      quantity:
-        record.required ?? record.available ?? record.allocated ?? record.value ?? "—",
+      recordType:
+        record.recordType === "requirement" || record.required !== undefined
+          ? "Requirement"
+          : record.recordType === "available_resource" || record.available !== undefined
+            ? "Availability"
+            : record.recordType === "allocation" || record.allocated !== undefined
+              ? "Allocation"
+              : "Reported fact",
+      item:
+        record.resourceName ||
+        record.name ||
+        record.item ||
+        record.request ||
+        record.resourceType ||
+        record.category ||
+        "—",
+      quantity: [
+        record.required ?? record.available ?? record.allocated ?? record.value,
+        record.unit,
+      ]
+        .filter((value) => value !== null && value !== undefined && value !== "")
+        .join(" "),
       location: record.location || record.area || "—",
       priorityLabel: priority,
-      status: record.status || "Not reported",
+      sourceEvidence: [
+        record.source,
+        ...(Array.isArray(record.evidence) ? record.evidence : []),
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Not reported",
+      status: record.conflictStatus
+        ? "Conflicting report"
+        : record.status || "Not reported",
       priorityVariant,
     };
   });
@@ -58,6 +87,9 @@ function Medical() {
       stats={[
         { title: "Medical supplies", value: summary.availableSupplies ?? summary.supplies, icon: Package },
         { title: "Medical teams", value: summary.medicalTeams ?? summary.teams, icon: HeartPulse },
+        { title: "Injured people", value: summary.injuredPeople, unit: "people", icon: HeartPulse },
+        { title: "Urgent treatment", value: summary.urgentTreatmentPeople, unit: "people", icon: Siren },
+        { title: "Available ambulances", value: summary.availableAmbulances, unit: "ambulances", icon: Activity },
         {
           title: "Reported medical need",
           value:
@@ -78,6 +110,7 @@ function Medical() {
         { key: "item", label: "Supply / team / request" },
         { key: "quantity", label: "Quantity" },
         { key: "location", label: "Location" },
+        { key: "sourceEvidence", label: "Source / evidence" },
         {
           key: "priorityLabel",
           label: "Priority",
@@ -86,7 +119,11 @@ function Medical() {
         {
           key: "status",
           label: "Status",
-          render: (value) => <Badge variant={String(value).toLowerCase() === "active" ? "success" : "default"}>{value}</Badge>,
+          render: (value) => (
+            <Badge variant={value === "Conflicting report" ? "warning" : String(value).toLowerCase() === "active" ? "success" : "default"}>
+              {value}
+            </Badge>
+          ),
         },
       ]}
       rows={rows}

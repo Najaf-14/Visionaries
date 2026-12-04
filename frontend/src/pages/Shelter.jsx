@@ -9,10 +9,21 @@ const EMPTY_SUMMARY = {};
 
 function sumNumeric(records, field) {
   if (!records.length) return undefined;
+  if (records.some((record) => record.conflictStatus === "unresolved")) {
+    return undefined;
+  }
   const values = records.map((record) => record[field]);
   return values.every((value) => typeof value === "number" && Number.isFinite(value))
     ? values.reduce((total, value) => total + value, 0)
     : undefined;
+}
+
+function optionalNumber(value) {
+  return value === null || value === undefined || value === ""
+    ? undefined
+    : Number.isFinite(Number(value))
+      ? Number(value)
+      : undefined;
 }
 
 function Shelter() {
@@ -29,29 +40,39 @@ function Shelter() {
       : EMPTY_RECORDS;
   const summary = data?.summary || EMPTY_SUMMARY;
   const totals = useMemo(() => {
-    const capacity = summary.totalCapacity ?? sumNumeric(shelters, "capacity");
-    const occupied = summary.occupiedCapacity ?? sumNumeric(shelters, "occupied");
+    const capacity =
+      summary.totalCapacity === undefined
+        ? sumNumeric(shelters, "capacity")
+        : optionalNumber(summary.totalCapacity);
+    const occupied =
+      summary.occupiedCapacity === undefined
+        ? sumNumeric(shelters, "occupied")
+        : optionalNumber(summary.occupiedCapacity);
     const available =
-      summary.availableCapacity ??
-      (Number.isFinite(capacity) && Number.isFinite(occupied)
-        ? Math.max(capacity - occupied, 0)
-        : undefined);
+      summary.availableCapacity === undefined
+        ? Number.isFinite(capacity) && Number.isFinite(occupied)
+          ? Math.max(capacity - occupied, 0)
+          : undefined
+        : optionalNumber(summary.availableCapacity);
     const utilization =
-      summary.utilization ??
-      (Number.isFinite(capacity) && capacity > 0 && Number.isFinite(occupied)
-        ? Math.round((occupied / capacity) * 100)
-        : undefined);
+      summary.utilization === undefined
+        ? Number.isFinite(capacity) && capacity > 0 && Number.isFinite(occupied)
+          ? Math.round((occupied / capacity) * 100)
+          : undefined
+        : optionalNumber(summary.utilization);
     return { capacity, occupied, available, utilization };
   }, [summary, shelters]);
 
   const rows = shelters.map((shelter, index) => {
-    const capacity = Number(shelter.capacity);
-    const occupied = Number(shelter.occupied ?? shelter.occupiedCapacity);
-    const required = Number(
-      shelter.recordType === "requirement" ? shelter.required ?? shelter.value : undefined,
+    const capacity = optionalNumber(shelter.capacity);
+    const allocated = optionalNumber(shelter.allocated);
+    const occupied = optionalNumber(shelter.occupied ?? shelter.occupiedCapacity);
+    const required = optionalNumber(
+      shelter.required ??
+        (shelter.recordType === "requirement" ? shelter.value : undefined),
     );
     const utilization =
-      Number.isFinite(capacity) && capacity > 0 && Number.isFinite(occupied)
+      capacity !== undefined && capacity > 0 && occupied !== undefined
         ? Math.min(Math.round((occupied / capacity) * 100), 100)
         : null;
     return {
@@ -60,12 +81,21 @@ function Shelter() {
       shelterName: shelter.name || shelter.shelterName || "—",
       location: shelter.location || shelter.address || "—",
       shelterType: shelter.type || shelter.shelterType || "—",
-      capacity: Number.isFinite(capacity) ? capacity.toLocaleString() : "—",
-      requirement: Number.isFinite(required)
+      capacity: capacity !== undefined ? capacity.toLocaleString() : "—",
+      allocated: allocated !== undefined ? allocated.toLocaleString() : "—",
+      requirement: required !== undefined
         ? `${shelter.isApproximate ? "Approximately " : ""}${required.toLocaleString()}${shelter.unit ? ` ${shelter.unit}` : ""}`
         : "—",
-      occupied: Number.isFinite(occupied) ? occupied.toLocaleString() : "—",
-      statusLabel: shelter.status || "Not reported",
+      occupied: occupied !== undefined ? occupied.toLocaleString() : "—",
+      sourceEvidence: [
+        shelter.source,
+        ...(Array.isArray(shelter.evidence) ? shelter.evidence : []),
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Not reported",
+      statusLabel: shelter.conflictStatus
+        ? "Conflicting report"
+        : shelter.status || "Not reported",
       utilization,
     };
   });
@@ -97,8 +127,10 @@ function Shelter() {
         { key: "location", label: "Location" },
         { key: "shelterType", label: "Type" },
         { key: "capacity", label: "Capacity" },
+        { key: "allocated", label: "Allocated" },
         { key: "requirement", label: "Reported need" },
         { key: "occupied", label: "Occupied" },
+        { key: "sourceEvidence", label: "Source / evidence" },
         {
           key: "utilization",
           label: "Utilization",
@@ -115,7 +147,11 @@ function Shelter() {
         {
           key: "statusLabel",
           label: "Status",
-          render: (value) => <Badge variant={value.toLowerCase() === "open" ? "success" : "default"}>{value}</Badge>,
+          render: (value) => (
+            <Badge variant={value === "Conflicting report" ? "warning" : value.toLowerCase() === "open" ? "success" : "default"}>
+              {value}
+            </Badge>
+          ),
         },
       ]}
       rows={rows}

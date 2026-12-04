@@ -133,20 +133,105 @@ function toResourceReport(fact) {
   };
 }
 
-async function getResourceOverview(category) {
+function resourceComparisonKey(fact) {
+  return claimKey({ ...fact, recordType: null });
+}
+
+function sumPairedDifference(baseFacts, comparedFacts, difference) {
+  if (baseFacts.length === 0 || comparedFacts.length === 0) return null;
+
+  const baseGroups = new Map();
+  const comparedGroups = new Map();
+  for (const fact of baseFacts) {
+    const key = resourceComparisonKey(fact);
+    if (!baseGroups.has(key)) baseGroups.set(key, []);
+    baseGroups.get(key).push(fact);
+  }
+  for (const fact of comparedFacts) {
+    const key = resourceComparisonKey(fact);
+    if (!comparedGroups.has(key)) comparedGroups.set(key, []);
+    comparedGroups.get(key).push(fact);
+  }
+
+  let total = 0;
+  for (const [key, baseGroup] of baseGroups) {
+    const comparedGroup = comparedGroups.get(key);
+    if (!comparedGroup) return null;
+    const baseValue = sumFactValues(baseGroup, true);
+    const comparedValue = sumFactValues(comparedGroup, true);
+    if (baseValue === null || comparedValue === null) return null;
+    total += difference(baseValue, comparedValue);
+  }
+  return total;
+}
+
+function factText(fact) {
+  return [
+    fact.resourceName,
+    fact.resourceType,
+    fact.description,
+    ...(Array.isArray(fact.evidence) ? fact.evidence : []),
+  ]
+    .filter((value) => typeof value === "string")
+    .join(" ");
+}
+
+function isVehicleFact(fact) {
+  return /vehicle|truck|bus|van|boat|ambulance/i.test(factText(fact));
+}
+
+function isOutOfServiceFact(fact) {
+  return /\b(out of service|out-of-service|not operational|unavailable|not working)\b/i.test(
+    factText(fact),
+  );
+}
+
+function isExplicitlyOperationalFact(fact) {
+  return (
+    /\b(operational|in service)\b/i.test(factText(fact)) &&
+    !isOutOfServiceFact(fact)
+  );
+}
+
+function isShelterCapacityFact(fact) {
+  return (
+    factRole(fact) === "available" &&
+    /capacity|bed|accommodat/i.test(factText(fact))
+  );
+}
+
+function decorateReports(facts, conflicts) {
+  const conflictsByKey = new Map(
+    conflicts.map((conflict) => [claimKey(conflict), conflict]),
+  );
+  return facts.map((fact) => {
+    const conflict = conflictsByKey.get(claimKey(fact));
+    return {
+      ...toResourceReport(fact),
+      conflictId: conflict?.id || null,
+      conflictStatus: conflict?.status || null,
+      conflictingValues: conflict
+        ? Array.isArray(conflict.claims)
+          ? conflict.claims.map((claim) => claim.value)
+          : [conflict.firstReportedValue, conflict.conflictingValue].filter(
+              (value) => value !== null && value !== undefined,
+            )
+        : [],
+      selectedValue: conflict?.selectedValue ?? null,
+    };
+  });
+}
+
+function buildResourceOverview(allFacts, conflicts, category) {
   if (!RESOURCE_CATEGORIES.includes(category)) {
     const error = new Error(`Unknown resource category: ${category}`);
     error.status = 400;
     throw error;
   }
-
-  const [allFacts, conflicts] = await Promise.all([
-    getAllFacts(),
-    getConflicts(),
-  ]);
-  const relevantFacts = filterConflictedFacts(allFacts, conflicts).filter(
+  const resourceFacts = allFacts.filter(
     (fact) => resourceCategory(fact) === category,
   );
+  const relevantFacts = filterConflictedFacts(resourceFacts, conflicts);
   const availableFacts = relevantFacts.filter(
     (fact) => factRole(fact) === "available",
   );
@@ -156,8 +241,17 @@ async function getResourceOverview(category) {
   const allocatedFacts = relevantFacts.filter(
     (fact) => factRole(fact) === "allocated",
   );
+  const reports = decorateReports(resourceFacts, conflicts);
+  const safeReports = decorateReports(relevantFacts, conflicts);
+  const conflictIds = new Set(
+    reports
+      .filter((report) => report.conflictId)
+      .map((report) => report.conflictId),
+  );
   const summary = {
-    reportCount: relevantFacts.length,
+    reportCount: reports.length,
+    verifiedReportCount: relevantFacts.length,
+    conflictCount: conflictIds.size,
     required: sumFactValues(requiredFacts, true),
     available: sumFactValues(availableFacts, true),
     allocated: sumFactValues(allocatedFacts, true),
@@ -168,42 +262,32 @@ async function getResourceOverview(category) {
     availableUnit: unitOf(availableFacts),
     allocatedUnit: unitOf(allocatedFacts),
   };
-  const reports = relevantFacts.map(toResourceReport);
   const data = { summary, sourceReports: reports };
 
   if (category === "shelter") {
-    const capacityFacts = relevantFacts.filter((fact) =>
-      /capacity|bed/i.test(
-        `${fact.resourceName || ""} ${fact.category || ""} ${fact.description || ""}`,
-      ),
-    );
+    const capacityFacts = relevantFacts.filter(isShelterCapacityFact);
     const totalCapacity = sumFactValues(capacityFacts, true);
     data.shelters = reports.map((report) => ({
       ...report,
       shelterName: report.name,
       shelterType: report.resourceType || null,
-      ...( /capacity|bed/i.test(
-        `${report.name || ""} ${report.category || ""} ${report.description || ""}`,
-      )
-        ? { capacity: report.available }
-        : {}),
-      occupied: report.allocated,
-      status: null,
+      capacity: isShelterCapacityFact(report) ? report.available ?? null : null,
+      occupied: null,
+      allocated: report.allocated ?? null,
+      status: report.conflictStatus ? "Conflicting report" : null,
     }));
     summary.totalCapacity = totalCapacity;
-    summary.occupiedCapacity = summary.allocated;
-    summary.availableCapacity =
-      totalCapacity !== null && summary.occupiedCapacity !== null
-        ? Math.max(totalCapacity - summary.occupiedCapacity, 0)
-        : null;
+    summary.occupiedCapacity = null;
+    summary.availableCapacity = null;
+    summary.utilization = null;
   } else if (category === "food") {
     data.items = reports.map((report) => ({
       ...report,
-      status: null,
+      status: report.conflictStatus ? "Conflicting report" : null,
       distributionStatus: null,
     }));
     const categoryGroups = new Map();
-    for (const report of reports) {
+    for (const report of safeReports) {
       const key = JSON.stringify([report.category, report.name, report.unit]);
       if (!categoryGroups.has(key)) {
         categoryGroups.set(key, {
@@ -235,75 +319,147 @@ async function getResourceOverview(category) {
       units.size === 1 && !units.has("")
         ? relevantFacts.find((fact) => fact.unit)?.unit
         : null;
+    summary.foodPackages = summary.available;
+    summary.requiredPackages = summary.required;
+    summary.distributedPackages = summary.allocated;
+    summary.remainingStock = sumPairedDifference(
+      availableFacts,
+      allocatedFacts,
+      (available, allocated) => available - allocated,
+    );
+    summary.shortage = sumPairedDifference(
+      requiredFacts,
+      availableFacts,
+      (required, available) => Math.max(required - available, 0),
+    );
+    summary.shortageUnit = summary.requiredUnit;
   } else if (category === "transport") {
     const isVehicle = (report) =>
-      /vehicle|truck|bus|van|boat|ambulance/i.test(
-        `${report.name || ""} ${report.category || ""}`,
-      );
+      isVehicleFact(report);
     const isRoute = (report) =>
       /route|destination|delivery/i.test(
-        `${report.name || ""} ${report.description || ""}`,
+        factText(report),
       );
-    data.vehicles = reports.filter(isVehicle);
+    data.vehicles = reports
+      .filter(isVehicle)
+      .map((report) => ({
+        ...report,
+        operationalStatus: isOutOfServiceFact(report)
+          ? "Out of service"
+          : isExplicitlyOperationalFact(report)
+            ? "Operational"
+            : null,
+      }));
+    data.outOfServiceVehicles = data.vehicles.filter(
+      (report) => report.operationalStatus === "Out of service",
+    );
     data.routes = reports.filter(isRoute);
     summary.availableVehicles = sumFactValues(
-      availableFacts.filter((fact) =>
-        isVehicle({ name: fact.resourceName, category: fact.category }),
-      ),
+      availableFacts.filter(isVehicle),
+      true,
+    );
+    summary.requiredVehicles = sumFactValues(
+      requiredFacts.filter(isVehicle),
       true,
     );
     summary.assignedVehicles = sumFactValues(
-      allocatedFacts.filter((fact) =>
-        isVehicle({ name: fact.resourceName, category: fact.category }),
-      ),
+      allocatedFacts.filter(isVehicle),
       true,
     );
+    summary.operationalVehicles = sumFactValues(
+      availableFacts.filter(isExplicitlyOperationalFact),
+      true,
+    );
+    const outOfServiceFacts = relevantFacts.filter(
+      (fact) => isVehicle(fact) && isOutOfServiceFact(fact),
+    );
+    summary.outOfServiceVehicles =
+      outOfServiceFacts.length === 1 ? factNumber(outOfServiceFacts[0]) : null;
     summary.routes =
       new Set(data.routes.map((route) => route.name).filter(Boolean)).size || null;
   } else if (category === "medical") {
-    const nameOf = (fact) => `${fact.resourceName || ""} ${fact.description || ""}`;
     data.supplies = reports.filter((report) =>
-      /supply|supplies|medicine|medication|kit/i.test(
-        `${report.name || ""} ${report.description || ""}`,
-      ),
+      /supply|supplies|medicine|medication|kit/i.test(factText(report)),
     );
     data.teams = reports.filter((report) =>
-      /team|clinician|medical staff/i.test(
-        `${report.name || ""} ${report.description || ""}`,
-      ),
+      /team|clinician|medical staff/i.test(factText(report)),
     );
     data.requests = reports.filter((report) => factRole(report) === "required");
+    data.ambulances = reports.filter((report) =>
+      /\bambulance(s)?\b/i.test(factText(report)),
+    );
     summary.availableSupplies = sumFactValues(
       availableFacts.filter((fact) =>
-        /supply|supplies|medicine|medication|kit/i.test(nameOf(fact)),
+        /supply|supplies|medicine|medication|kit/i.test(factText(fact)),
       ),
       true,
     );
-    summary.medicalTeams = new Set(
-      data.teams.map((team) => team.name).filter(Boolean),
-    ).size || null;
-    summary.openRequests = null;
+    summary.medicalTeams = sumFactValues(
+      availableFacts.filter((fact) =>
+        /team|clinician|medical staff/i.test(factText(fact)),
+      ),
+      true,
+    );
+    summary.availableAmbulances = sumFactValues(
+      availableFacts.filter((fact) =>
+        /\bambulance(s)?\b/i.test(factText(fact)),
+      ),
+      true,
+    );
+    const patientRequirements = requiredFacts.filter(
+      (fact) =>
+        normalize(fact.unit) === "people" &&
+        /injur|patient|treatment|medical/i.test(factText(fact)),
+    );
+    summary.injuredPeople = sumFactValues(patientRequirements, true);
+    summary.urgentTreatmentPeople = sumFactValues(
+      patientRequirements.filter((fact) =>
+        /\b(urgent|critical|emergency)\b/i.test(factText(fact)),
+      ),
+      true,
+    );
+    summary.openRequests = data.requests.length || null;
   } else if (category === "volunteers") {
     data.shifts = reports.filter((report) =>
-      /shift|morning|afternoon|night/i.test(
-        `${report.resourceType || ""} ${report.category || ""} ${report.description || ""}`,
-      ),
+      /shift|morning|afternoon|night/i.test(factText(report)),
     );
     data.volunteers = reports;
     summary.totalVolunteers = null;
+    summary.requiredVolunteers = summary.required;
     summary.assignedVolunteers = summary.allocated;
     summary.availableVolunteers = summary.available;
     summary.shiftCount = data.shifts.length || null;
+    summary.unassignedRequirements = sumPairedDifference(
+      requiredFacts,
+      allocatedFacts,
+      (required, allocated) => Math.max(required - allocated, 0),
+    );
   }
 
   return data;
 }
 
-function makeBudget(facts) {
-  const budgetFacts = facts.filter((fact) => resourceCategory(fact) === "budget");
-  const availableFacts = budgetFacts.filter((fact) => factRole(fact) === "available");
-  const requiredFacts = budgetFacts.filter((fact) => factRole(fact) === "required");
-  const allocatedFacts = budgetFacts.filter((fact) => factRole(fact) === "allocated");
+async function getResourceOverview(category) {
+  const [facts, conflicts] = await Promise.all([getAllFacts(), getConflicts()]);
+  return buildResourceOverview(facts, conflicts, category);
+}
+
+function makeBudget(storedFacts, planningFacts = storedFacts, conflicts = []) {
+  const budgetFacts = storedFacts.filter(
+    (fact) => resourceCategory(fact) === "budget",
+  );
+  const planningBudgetFacts = planningFacts.filter(
+    (fact) => resourceCategory(fact) === "budget",
+  );
+  const availableFacts = planningBudgetFacts.filter(
+    (fact) => factRole(fact) === "available",
+  );
+  const requiredFacts = planningBudgetFacts.filter(
+    (fact) => factRole(fact) === "required",
+  );
+  const allocatedFacts = planningBudgetFacts.filter(
+    (fact) => factRole(fact) === "allocated",
+  );
   const totalAvailable = sumFactValues(availableFacts, true);
   const allocations = allocatedFacts.map((fact) => ({
     category: fact.resourceName || fact.location || "Uncategorized",
@@ -339,12 +495,13 @@ function makeBudget(facts) {
     reportedRequirement: sumFactValues(requiredFacts, true),
     requirementUnit: unitOf(requiredFacts),
     allocations,
-    sourceReports: budgetFacts.map(toResourceReport),
+    sourceReports: decorateReports(budgetFacts, conflicts),
     totalAllocated,
-    remaining:
-      totalAvailable !== null && totalAllocated !== null
-        ? totalAvailable - totalAllocated
-        : null,
+    remaining: sumPairedDifference(
+      availableFacts,
+      allocatedFacts,
+      (available, allocated) => available - allocated,
+    ),
   };
 }
 
@@ -394,7 +551,7 @@ function buildReliefPlan(storedFacts, conflicts) {
 
   const facts = filterConflictedFacts(storedFacts, conflicts);
   const resourceSummary = createResourceSummary(facts);
-  const budget = makeBudget(facts);
+  const budget = makeBudget(storedFacts, facts, conflicts);
   const planningAssumptions = [
     "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
   ];
@@ -495,6 +652,7 @@ async function getBudget() {
 module.exports = {
   PLAN_FILE,
   buildReliefPlan,
+  buildResourceOverview,
   generateReliefPlan,
   getBudget,
   getCurrentPlan,

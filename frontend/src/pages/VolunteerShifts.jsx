@@ -27,7 +27,14 @@ function VolunteerShifts() {
       ? data.volunteerShifts
       : EMPTY_RECORDS;
   const volunteers = Array.isArray(data?.volunteers) ? data.volunteers : EMPTY_RECORDS;
-  const records = shifts.length ? shifts : volunteers;
+  const sourceReports = Array.isArray(data?.sourceReports)
+    ? data.sourceReports
+    : EMPTY_RECORDS;
+  const records = sourceReports.length
+    ? sourceReports
+    : shifts.length
+      ? shifts
+      : volunteers;
   const summary = data?.summary || {};
 
   const shiftSummary = useMemo(
@@ -43,15 +50,38 @@ function VolunteerShifts() {
     [shifts],
   );
 
-  const rows = records.map((record, index) => ({
-    ...record,
-    id: record.id ?? index,
-    volunteer: record.volunteer || record.name || record.volunteerName || "—",
-    role: record.role || "—",
-    shift: record.shift || record.shiftType || "—",
-    assignedArea: record.assignedArea || record.area || "—",
-    status: record.status || "Not reported",
-  }));
+  const rows = records.map((record, index) => {
+    const quantity =
+      record.available ?? record.required ?? record.allocated ?? record.value;
+    return {
+      ...record,
+      id: record.id ?? index,
+      volunteer:
+        record.volunteer ||
+        record.volunteerName ||
+        record.resourceName ||
+        record.name ||
+        record.resourceType ||
+        record.category ||
+        "—",
+      quantity:
+        typeof quantity === "number" && Number.isFinite(quantity)
+          ? `${quantity.toLocaleString()}${record.unit ? ` ${record.unit}` : ""}`
+          : "—",
+      role: record.role || "—",
+      shift: record.shift || record.shiftType || "—",
+      assignedArea: record.assignedArea || record.area || "—",
+      sourceEvidence: [
+        record.source,
+        ...(Array.isArray(record.evidence) ? record.evidence : []),
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Not reported",
+      status: record.conflictStatus
+        ? "Conflicting report"
+        : record.status || "Not reported",
+    };
+  });
 
   return (
     <OperationalResourcePage
@@ -61,9 +91,10 @@ function VolunteerShifts() {
       error={error}
       onRefresh={() => loadResource("volunteers")}
       stats={[
-        { title: "Total volunteers", value: summary.totalVolunteers ?? summary.total, icon: Users },
+        { title: "Reported requirement", value: summary.requiredVolunteers, unit: "volunteers", icon: Users },
         { title: "Assigned volunteers", value: summary.assignedVolunteers ?? summary.assigned, icon: UserRoundCheck },
         { title: "Available volunteers", value: summary.availableVolunteers ?? summary.available, icon: MapPinned },
+        { title: "Unassigned requirement", value: summary.unassignedRequirements, unit: "volunteers", icon: Users },
         {
           title: "Shift records",
           value: dataLoaded.resources.volunteers
@@ -73,14 +104,20 @@ function VolunteerShifts() {
         },
       ]}
       columns={[
-        { key: "volunteer", label: "Volunteer" },
+        { key: "volunteer", label: "Volunteer / resource" },
+        { key: "quantity", label: "Reported quantity" },
         { key: "role", label: "Role" },
         { key: "shift", label: "Shift" },
         { key: "assignedArea", label: "Assigned area" },
+        { key: "sourceEvidence", label: "Source / evidence" },
         {
           key: "status",
           label: "Status",
-          render: (value) => <Badge variant={String(value).toLowerCase() === "assigned" ? "success" : "default"}>{value}</Badge>,
+          render: (value) => (
+            <Badge variant={value === "Conflicting report" ? "warning" : String(value).toLowerCase() === "assigned" ? "success" : "default"}>
+              {value}
+            </Badge>
+          ),
         },
       ]}
       rows={rows}

@@ -3,7 +3,7 @@ const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { parseJSONResponse } = require("../agents/messageReader");
+const { normalizeFact, parseJSONResponse } = require("../agents/messageReader");
 const {
   formatProviderError,
   isRetryableError,
@@ -38,6 +38,30 @@ test("rejects malformed or non-JSON fenced output with a useful error", () => {
     () => parseJSONResponse("```json\nnot JSON\n```"),
     /Gemini returned malformed JSON/,
   );
+});
+
+test("fact source preserves an explicitly evidenced source over channel metadata", () => {
+  const message = {
+    id: "message-source",
+    source: "Manual entry",
+    content: "Source: Local Volunteer Team\n60 families need immediate shelter.",
+  };
+  const fact = normalizeFact(
+    {
+      messageId: message.id,
+      category: "shelter",
+      resourceType: "shelter",
+      recordType: "requirement",
+      resourceName: "immediate shelter",
+      value: 60,
+      unit: "families",
+      source: "Local Volunteer Team",
+      evidence: "60 families need immediate shelter.",
+    },
+    new Map([[message.id, message]]),
+  );
+
+  assert.equal(fact.source, "Local Volunteer Team");
 });
 
 test("retries only temporary Gemini errors and reports provider details", () => {

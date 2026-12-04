@@ -41,13 +41,25 @@ function Transport() {
   const summary = data?.summary || {};
 
   const rows = records.map((record, index) => {
-    const status = record.status || record.availability || "Not reported";
+    const status =
+      record.operationalStatus ||
+      (record.conflictStatus ? "Conflicting report" : null) ||
+      record.status ||
+      record.availability ||
+      "Not reported";
     const quantity = record.available ?? record.required ?? record.allocated ?? record.value;
     return {
       ...record,
       id: record.id ?? index,
       recordType: record.recordType,
-      vehicle: record.vehicle || record.vehicleName || record.name || "—",
+      vehicle:
+        record.vehicle ||
+        record.vehicleName ||
+        record.resourceName ||
+        record.resourceType ||
+        record.name ||
+        record.category ||
+        "—",
       route: record.route || record.routeName || record.originDestination || "—",
       destination: record.destination || record.deliveryLocation || "—",
       driver: record.driver || record.driverName || "—",
@@ -56,6 +68,12 @@ function Transport() {
         typeof quantity === "number" && Number.isFinite(quantity)
           ? `${quantity.toLocaleString()}${record.unit ? ` ${record.unit}` : ""}`
           : "—",
+      sourceEvidence: [
+        record.source,
+        ...(Array.isArray(record.evidence) ? record.evidence : []),
+      ]
+        .filter(Boolean)
+        .join(" — ") || "Not reported",
       routeStatus: status,
     };
   });
@@ -69,6 +87,9 @@ function Transport() {
       onRefresh={() => loadResource("transport")}
       stats={[
         { title: "Available vehicles", value: summary.availableVehicles, icon: Truck },
+        { title: "Required vehicles", value: summary.requiredVehicles, icon: Truck },
+        { title: "Operational vehicles", value: summary.operationalVehicles, icon: Truck },
+        { title: "Out of service reports", value: summary.outOfServiceVehicles, icon: Truck },
         { title: "Assigned vehicles", value: summary.assignedVehicles, icon: UserRound },
         {
           title: "Routes reported",
@@ -83,6 +104,7 @@ function Transport() {
         { key: "recordType", label: "Record" },
         { key: "vehicle", label: "Vehicle" },
         { key: "quantity", label: "Reported quantity" },
+        { key: "sourceEvidence", label: "Source / evidence" },
         { key: "route", label: "Route" },
         { key: "destination", label: "Delivery location" },
         { key: "driver", label: "Driver" },
@@ -91,7 +113,7 @@ function Transport() {
           key: "routeStatus",
           label: "Status",
           render: (value) => (
-            <Badge variant={String(value).toLowerCase() === "available" || String(value).toLowerCase() === "complete" ? "success" : "default"}>
+            <Badge variant={value === "Out of service" || value === "Conflicting report" ? "warning" : String(value).toLowerCase() === "available" || String(value).toLowerCase() === "operational" || String(value).toLowerCase() === "complete" ? "success" : "default"}>
               {value}
             </Badge>
           ),

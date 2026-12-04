@@ -5,7 +5,10 @@ const path = require("node:path");
 const test = require("node:test");
 const { normalizeFact } = require("../agents/messageReader");
 const { addFacts } = require("../services/factManager");
-const { buildReliefPlan } = require("../services/planningEngine");
+const {
+  buildReliefPlan,
+  buildResourceOverview,
+} = require("../services/planningEngine");
 
 const messageId = "message-report";
 const message = {
@@ -178,4 +181,150 @@ test("five-day plan keeps source totals, unknown schedules, and missing requirem
       item.toLowerCase().includes("scheduled days"),
     ),
   );
+});
+
+test("resource overviews expose conflicting source reports without using them in totals", () => {
+  const facts = [
+    {
+      id: "capacity-80",
+      category: "shelter",
+      resourceType: "school building",
+      recordType: "available_resource",
+      resourceName: "school building capacity",
+      value: 80,
+      unit: "families",
+      location: "Village Hassan Abdal",
+      messageId: "message-1",
+      source: "Local Volunteer Team",
+      evidence: ["School building capacity: 80 families."],
+      confidence: 0.9,
+    },
+    {
+      id: "capacity-70",
+      category: "shelter",
+      resourceType: "school building",
+      recordType: "available_resource",
+      resourceName: "school building capacity",
+      value: 70,
+      unit: "families",
+      location: "Village Hassan Abdal",
+      messageId: "message-2",
+      source: "District Report",
+      evidence: ["Updated school capacity: 70 families."],
+      confidence: 0.8,
+    },
+    {
+      id: "shelter-need",
+      category: "shelter",
+      resourceType: "shelter",
+      recordType: "requirement",
+      resourceName: "immediate shelter",
+      value: 60,
+      unit: "families",
+      location: "Village Hassan Abdal",
+      messageId: "message-1",
+      source: "Local Volunteer Team",
+      evidence: ["60 families need immediate shelter."],
+      confidence: 0.9,
+    },
+    {
+      id: "shelter-need-update",
+      category: "shelter",
+      resourceType: "shelter",
+      recordType: "requirement",
+      resourceName: "immediate shelter",
+      value: 95,
+      unit: "families",
+      location: "Village Hassan Abdal",
+      messageId: "message-2",
+      source: "District Report",
+      evidence: ["95 families need immediate shelter."],
+      confidence: 0.8,
+    },
+  ];
+  const conflicts = [
+    { ...facts[0], id: "capacity-conflict", status: "unresolved", claims: [{ value: 80 }, { value: 70 }] },
+    { ...facts[2], id: "need-conflict", status: "unresolved", claims: [{ value: 60 }, { value: 95 }] },
+  ];
+
+  const result = buildResourceOverview(facts, conflicts, "shelter");
+
+  assert.equal(result.sourceReports.length, 4);
+  assert.equal(result.summary.reportCount, 4);
+  assert.equal(result.summary.verifiedReportCount, 0);
+  assert.equal(result.summary.totalCapacity, null);
+  assert.equal(result.summary.required, null);
+  assert.equal(result.shelters[0].conflictStatus, "unresolved");
+  assert.equal(result.shelters[0].conflictId, "capacity-conflict");
+  assert.deepEqual(result.shelters[0].evidence, [
+    "School building capacity: 80 families.",
+  ]);
+});
+
+test("transport keeps out-of-service reports separate from available counts", () => {
+  const facts = [
+    {
+      id: "available-vehicles",
+      category: "transport",
+      resourceType: "rescue vehicles",
+      recordType: "available_resource",
+      resourceName: "rescue vehicles",
+      value: 2,
+      unit: "vehicles",
+      location: "Village Hassan Abdal",
+      evidence: ["2 rescue vehicles are available."],
+    },
+    {
+      id: "out-of-service",
+      category: "transport",
+      resourceType: "rescue vehicles",
+      recordType: "context",
+      resourceName: "rescue vehicles",
+      value: 1,
+      unit: "vehicle",
+      location: "Village Hassan Abdal",
+      evidence: ["1 rescue vehicle is out of service."],
+    },
+  ];
+
+  const result = buildResourceOverview(facts, [], "transport");
+
+  assert.equal(result.summary.availableVehicles, 2);
+  assert.equal(result.summary.outOfServiceVehicles, 1);
+  assert.equal(result.vehicles[1].operationalStatus, "Out of service");
+});
+
+test("shelter allocations do not imply occupancy or available capacity", () => {
+  const facts = [
+    {
+      id: "shelter-capacity",
+      category: "shelter",
+      resourceType: "school building",
+      recordType: "available_resource",
+      resourceName: "school building capacity",
+      value: 80,
+      unit: "families",
+      evidence: ["School building capacity is 80 families."],
+    },
+    {
+      id: "shelter-allocation",
+      category: "shelter",
+      resourceType: "school building",
+      recordType: "allocation",
+      resourceName: "school building",
+      value: 25,
+      unit: "families",
+      evidence: ["25 families have been allocated to the school building."],
+    },
+  ];
+
+  const result = buildResourceOverview(facts, [], "shelter");
+
+  assert.equal(result.summary.totalCapacity, 80);
+  assert.equal(result.summary.allocated, 25);
+  assert.equal(result.summary.occupiedCapacity, null);
+  assert.equal(result.summary.availableCapacity, null);
+  assert.equal(result.summary.utilization, null);
+  assert.equal(result.shelters[1].occupied, null);
+  assert.equal(result.shelters[1].allocated, 25);
 });
