@@ -29,5 +29,25 @@
       "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
       "fact-74c8aadc-9578-454e-9af1-27605e8d9717"
     ]
+  },
+  {
+    "id": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+    "content": "LATEST FIELD UPDATE\n\nSource: Local Volunteer Team  \nLocation: Village Hassan Abdal  \nDate: 04 December 2026\n\nOur field team has received updated information:\n\n- Approximately 230 families are now affected, not 200.\n- Around 95 families need immediate shelter.\n- The government school can accommodate only 70 families because two classrooms are damaged.\n- Only 450 food packages remain available.\n- 30 people need medical assistance.\n- One rescue vehicle is temporarily out of service.\n- 12 volunteers are currently available.\n\nPlease update the relief situation based on this field report. The earlier information may no longer be accurate.",
+    "source": "Manual entry",
+    "sender": "Najaf",
+    "sourceAuthority": null,
+    "receivedAt": "2026-12-04T09:29:13.094Z",
+    "status": "processed",
+    "ingestionKey": null,
+    "processedAt": "2026-12-04T09:35:19.444Z",
+    "factIds": [
+      "fact-7a9daf56-1435-49f9-96dc-d7de0c0447a9",
+      "fact-b69b5363-5009-40ee-a459-2b85805f1460",
+      "fact-2d030bd8-b8dc-4a98-8c81-6dcbee145122",
+      "fact-fbc7fef5-a597-489e-9d6c-0a436d53eab0",
+      "fact-c75b1c20-1a82-4f35-95fa-a8c38fd882ce",
+      "fact-940f22ca-fd75-4360-96aa-5de615b060b4",
+      "fact-386fe770-7ee1-44da-bfab-3e63fb1da2b0"
+    ]
   }
 ]

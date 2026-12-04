@@ -40,17 +40,62 @@ function referencesFor(fact) {
 }
 
 function claimKey(fact) {
+  const unitWords = new Set(normalize(fact.unit).match(/[a-z0-9]+/g) || []);
+  const genericResourceWords = new Set([
+    "available",
+    "availability",
+    "affected",
+    "assistance",
+    "attention",
+    "building",
+    "capacity",
+    "currently",
+    "emergency",
+    "families",
+    "family",
+    "government",
+    "immediate",
+    "injured",
+    "need",
+    "needs",
+    "only",
+    "people",
+    "person",
+    "remaining",
+    "required",
+    "requirement",
+    "shelter",
+  ]);
+  const resourceIdentity = [
+    ...new Set(
+      `${fact.resourceName || ""} ${fact.resourceType || ""}`
+        .toLowerCase()
+        .match(/[a-z0-9]+/g) || [],
+    ),
+  ]
+    .filter(
+      (word) => !unitWords.has(word) && !genericResourceWords.has(word),
+    )
+    .sort()
+    .join(" ");
+
   return JSON.stringify([
     normalize(fact.category),
-    normalize(fact.resourceType || fact.category),
     normalize(fact.location),
-    normalize(fact.resourceName),
     normalize(fact.unit),
     normalize(fact.recordType),
+    resourceIdentity,
   ]);
 }
 
 function valueKey(value) {
+  if (
+    typeof value === "string" &&
+    /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value.trim())
+  ) {
+    const numericValue = Number(value);
+    if (Number.isFinite(numericValue)) return JSON.stringify(numericValue);
+  }
   return JSON.stringify(value);
 }
 
@@ -247,14 +292,7 @@ function chooseResolution(claims) {
 }
 
 function conflictSignature(conflict) {
-  return JSON.stringify([
-    normalize(conflict.category),
-    normalize(conflict.resourceType || conflict.category),
-    normalize(conflict.location),
-    normalize(conflict.resourceName),
-    normalize(conflict.unit),
-    normalize(conflict.recordType),
-  ]);
+  return claimKey(conflict);
 }
 
 async function detectAndResolveConflicts(facts, filePath = CONFLICTS_FILE) {
@@ -375,6 +413,8 @@ async function getConflicts(filePath = CONFLICTS_FILE) {
 module.exports = {
   CONFLICTS_FILE,
   authorityScore,
+  claimKey,
   detectAndResolveConflicts,
   getConflicts,
+  valueKey,
 };

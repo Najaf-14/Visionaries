@@ -6,6 +6,7 @@ function PriorityAlerts({ alerts = [], onViewAll }) {
     high: "danger",
     medium: "warning",
     low: "default",
+    unresolved: "warning",
   };
 
   return (

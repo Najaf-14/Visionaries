@@ -154,6 +154,7 @@ function Dashboard() {
         return {
           id: conflict.id ?? index,
           title: title || "Information conflict",
+          priority: "Unresolved",
           description:
             values ||
             conflict.resolutionExplanation ||

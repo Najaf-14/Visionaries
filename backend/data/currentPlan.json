@@ -1,6 +1,6 @@
 {
-  "id": "plan-1796374770121",
-  "generatedAt": "2026-12-04T08:59:30.121Z",
+  "id": "plan-1796377064561",
+  "generatedAt": "2026-12-04T09:37:44.561Z",
   "horizonDays": 5,
   "days": [
     {
@@ -25,7 +25,9 @@
       },
       "assumptions": [
         "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-        "No verified volunteers information is available from stored facts."
+        "No verified shelter information is available from stored facts.",
+        "No verified food information is available from stored facts.",
+        "No verified medical information is available from stored facts."
       ]
     },
     {
@@ -50,7 +52,9 @@
       },
       "assumptions": [
         "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-        "No verified volunteers information is available from stored facts."
+        "No verified shelter information is available from stored facts.",
+        "No verified food information is available from stored facts.",
+        "No verified medical information is available from stored facts."
       ]
     },
     {
@@ -75,7 +79,9 @@
       },
       "assumptions": [
         "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-        "No verified volunteers information is available from stored facts."
+        "No verified shelter information is available from stored facts.",
+        "No verified food information is available from stored facts.",
+        "No verified medical information is available from stored facts."
       ]
     },
     {
@@ -100,7 +106,9 @@
       },
       "assumptions": [
         "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-        "No verified volunteers information is available from stored facts."
+        "No verified shelter information is available from stored facts.",
+        "No verified food information is available from stored facts.",
+        "No verified medical information is available from stored facts."
       ]
     },
     {
@@ -125,360 +133,51 @@
       },
       "assumptions": [
         "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-        "No verified volunteers information is available from stored facts."
+        "No verified shelter information is available from stored facts.",
+        "No verified food information is available from stored facts.",
+        "No verified medical information is available from stored facts."
       ]
     }
   ],
   "resourceSummary": {
     "shelter": {
-      "reports": [
-        {
-          "id": "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
-          "category": "shelter",
-          "name": "shelter",
-          "resourceName": "shelter",
-          "resourceType": "shelter",
-          "description": "Around 60 families need immediate shelter.",
-          "location": "Village Hassan Abdal",
-          "recordType": "requirement",
-          "value": 60,
-          "unit": "families",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": true,
-          "evidence": [
-            "Around 60 families need immediate shelter."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "Around 60 families need immediate shelter."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": true
-            }
-          ],
-          "required": 60
-        },
-        {
-          "id": "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
-          "category": "shelter",
-          "name": "school building",
-          "resourceName": "school building",
-          "resourceType": "school building",
-          "description": "One school building is available with a capacity of 80 families.",
-          "location": "Village Hassan Abdal",
-          "recordType": "available_resource",
-          "value": 80,
-          "unit": "families",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "One school building is available with a capacity\nof 80 families."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "One school building is available with a capacity\nof 80 families."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "available": 80
-        }
-      ],
-      "requirements": [
-        {
-          "id": "fact-dc17a7fa-a229-4b5e-9d57-31c73088c681",
-          "category": "shelter",
-          "name": "shelter",
-          "resourceName": "shelter",
-          "resourceType": "shelter",
-          "description": "Around 60 families need immediate shelter.",
-          "location": "Village Hassan Abdal",
-          "recordType": "requirement",
-          "value": 60,
-          "unit": "families",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": true,
-          "evidence": [
-            "Around 60 families need immediate shelter."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "Around 60 families need immediate shelter."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": true
-            }
-          ],
-          "required": 60
-        }
-      ],
-      "availability": [
-        {
-          "id": "fact-ee1e59e2-c142-4055-ad06-ead4e9a6eed3",
-          "category": "shelter",
-          "name": "school building",
-          "resourceName": "school building",
-          "resourceType": "school building",
-          "description": "One school building is available with a capacity of 80 families.",
-          "location": "Village Hassan Abdal",
-          "recordType": "available_resource",
-          "value": 80,
-          "unit": "families",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "One school building is available with a capacity\nof 80 families."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "One school building is available with a capacity\nof 80 families."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "available": 80
-        }
-      ],
-      "allocations": [],
-      "totals": {
-        "required": 60,
-        "requiredUnit": "families",
-        "requiredIsApproximate": true,
-        "available": 80,
-        "availableUnit": "families",
-        "allocated": null,
-        "allocatedUnit": null
-      }
-    },
-    "food": {
-      "reports": [
-        {
-          "id": "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
-          "category": "food",
-          "name": "food packages",
-          "resourceName": "food packages",
-          "resourceType": "food packages",
-          "description": "500 food packages are available.",
-          "location": "Village Hassan Abdal",
-          "recordType": "available_resource",
-          "value": 500,
-          "unit": "packages",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "500 food packages."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "500 food packages."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "available": 500
-        }
-      ],
+      "reports": [],
       "requirements": [],
-      "availability": [
-        {
-          "id": "fact-a82f8257-d397-4c2c-a906-a41f5bddc318",
-          "category": "food",
-          "name": "food packages",
-          "resourceName": "food packages",
-          "resourceType": "food packages",
-          "description": "500 food packages are available.",
-          "location": "Village Hassan Abdal",
-          "recordType": "available_resource",
-          "value": 500,
-          "unit": "packages",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "500 food packages."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "500 food packages."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "available": 500
-        }
-      ],
+      "availability": [],
       "allocations": [],
       "totals": {
         "required": null,
         "requiredUnit": null,
         "requiredIsApproximate": false,
-        "available": 500,
-        "availableUnit": "packages",
+        "available": null,
+        "availableUnit": null,
+        "allocated": null,
+        "allocatedUnit": null
+      }
+    },
+    "food": {
+      "reports": [],
+      "requirements": [],
+      "availability": [],
+      "allocations": [],
+      "totals": {
+        "required": null,
+        "requiredUnit": null,
+        "requiredIsApproximate": false,
+        "available": null,
+        "availableUnit": null,
         "allocated": null,
         "allocatedUnit": null
       }
     },
     "medical": {
-      "reports": [
-        {
-          "id": "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
-          "category": "medical",
-          "name": "injured people",
-          "resourceName": "injured people",
-          "resourceType": "medical attention",
-          "description": "20 injured people need medical attention.",
-          "location": "Village Hassan Abdal",
-          "recordType": "requirement",
-          "value": 20,
-          "unit": "people",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "20 injured people need medical attention."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "20 injured people need medical attention."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "required": 20
-        }
-      ],
-      "requirements": [
-        {
-          "id": "fact-7fc22399-f939-42b9-b9d2-c865af833dfb",
-          "category": "medical",
-          "name": "injured people",
-          "resourceName": "injured people",
-          "resourceType": "medical attention",
-          "description": "20 injured people need medical attention.",
-          "location": "Village Hassan Abdal",
-          "recordType": "requirement",
-          "value": 20,
-          "unit": "people",
-          "source": "Manual entry",
-          "sourceAuthority": "Rescue Team",
-          "timestamp": null,
-          "confidence": 0.9,
-          "isApproximate": false,
-          "evidence": [
-            "20 injured people need medical attention."
-          ],
-          "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-          "sourceReferences": [
-            {
-              "source": "Manual entry",
-              "sourceAuthority": "Rescue Team",
-              "timestamp": null,
-              "confidence": 0.9,
-              "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
-              "evidence": [
-                "20 injured people need medical attention."
-              ],
-              "isCorrection": false,
-              "isOutdated": false,
-              "supersedesMessageIds": [],
-              "isApproximate": false
-            }
-          ],
-          "required": 20
-        }
-      ],
+      "reports": [],
+      "requirements": [],
       "availability": [],
       "allocations": [],
       "totals": {
-        "required": 20,
-        "requiredUnit": "people",
+        "required": null,
+        "requiredUnit": null,
         "requiredIsApproximate": false,
         "available": null,
         "availableUnit": null,
@@ -525,6 +224,43 @@
             }
           ],
           "available": 2
+        },
+        {
+          "id": "fact-940f22ca-fd75-4360-96aa-5de615b060b4",
+          "category": "transport",
+          "name": "transport",
+          "resourceName": null,
+          "resourceType": "rescue vehicle",
+          "description": "One rescue vehicle is temporarily out of service.",
+          "location": "Village Hassan Abdal",
+          "recordType": "context",
+          "value": 1,
+          "unit": "vehicle",
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "One rescue vehicle is temporarily out of service."
+          ],
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": null,
+              "timestamp": "04 December 2026",
+              "confidence": 0.9,
+              "isApproximate": false,
+              "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+              "evidence": [
+                "One rescue vehicle is temporarily out of service."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": []
+            }
+          ]
         }
       ],
       "requirements": [],
@@ -580,16 +316,94 @@
       }
     },
     "volunteers": {
-      "reports": [],
+      "reports": [
+        {
+          "id": "fact-386fe770-7ee1-44da-bfab-3e63fb1da2b0",
+          "category": "volunteers",
+          "name": "volunteers",
+          "resourceName": null,
+          "resourceType": "volunteers",
+          "description": "12 volunteers are currently available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 12,
+          "unit": "volunteers",
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "12 volunteers are currently available."
+          ],
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": null,
+              "timestamp": "04 December 2026",
+              "confidence": 0.9,
+              "isApproximate": false,
+              "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+              "evidence": [
+                "12 volunteers are currently available."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": []
+            }
+          ],
+          "available": 12
+        }
+      ],
       "requirements": [],
-      "availability": [],
+      "availability": [
+        {
+          "id": "fact-386fe770-7ee1-44da-bfab-3e63fb1da2b0",
+          "category": "volunteers",
+          "name": "volunteers",
+          "resourceName": null,
+          "resourceType": "volunteers",
+          "description": "12 volunteers are currently available.",
+          "location": "Village Hassan Abdal",
+          "recordType": "available_resource",
+          "value": 12,
+          "unit": "volunteers",
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "evidence": [
+            "12 volunteers are currently available."
+          ],
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "sourceReferences": [
+            {
+              "source": "Manual entry",
+              "sourceAuthority": null,
+              "timestamp": "04 December 2026",
+              "confidence": 0.9,
+              "isApproximate": false,
+              "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+              "evidence": [
+                "12 volunteers are currently available."
+              ],
+              "isCorrection": false,
+              "isOutdated": false,
+              "supersedesMessageIds": []
+            }
+          ],
+          "available": 12
+        }
+      ],
       "allocations": [],
       "totals": {
         "required": null,
         "requiredUnit": null,
         "requiredIsApproximate": false,
-        "available": null,
-        "availableUnit": null,
+        "available": 12,
+        "availableUnit": "volunteers",
         "allocated": null,
         "allocatedUnit": null
       }
@@ -837,6 +651,270 @@
         }
       ],
       "available": 2
+    },
+    {
+      "id": "fact-7a9daf56-1435-49f9-96dc-d7de0c0447a9",
+      "category": "population",
+      "name": "population",
+      "resourceName": null,
+      "resourceType": "affected families",
+      "description": "Approximately 230 families are now affected, correcting previous count of 200.",
+      "location": "Village Hassan Abdal",
+      "recordType": "context",
+      "value": 230,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": true,
+      "evidence": [
+        "Approximately 230 families are now affected, not 200."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": true,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "Approximately 230 families are now affected, not 200."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ]
+    },
+    {
+      "id": "fact-b69b5363-5009-40ee-a459-2b85805f1460",
+      "category": "shelter",
+      "name": "shelter",
+      "resourceName": null,
+      "resourceType": "shelter",
+      "description": "Around 95 families need immediate shelter.",
+      "location": "Village Hassan Abdal",
+      "recordType": "requirement",
+      "value": 95,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": true,
+      "evidence": [
+        "Around 95 families need immediate shelter."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": true,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "Around 95 families need immediate shelter."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ],
+      "required": 95
+    },
+    {
+      "id": "fact-2d030bd8-b8dc-4a98-8c81-6dcbee145122",
+      "category": "shelter",
+      "name": "government school",
+      "resourceName": "government school",
+      "resourceType": "government school shelter capacity",
+      "description": "The government school can accommodate only 70 families because two classrooms are damaged.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 70,
+      "unit": "families",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "The government school can accommodate only 70 families because two classrooms are damaged."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "The government school can accommodate only 70 families because two classrooms are damaged."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ],
+      "available": 70
+    },
+    {
+      "id": "fact-fbc7fef5-a597-489e-9d6c-0a436d53eab0",
+      "category": "food",
+      "name": "food",
+      "resourceName": null,
+      "resourceType": "food packages",
+      "description": "Only 450 food packages remain available.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 450,
+      "unit": "packages",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "Only 450 food packages remain available."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "Only 450 food packages remain available."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ],
+      "available": 450
+    },
+    {
+      "id": "fact-c75b1c20-1a82-4f35-95fa-a8c38fd882ce",
+      "category": "medical",
+      "name": "medical",
+      "resourceName": null,
+      "resourceType": "medical assistance",
+      "description": "30 people need medical assistance.",
+      "location": "Village Hassan Abdal",
+      "recordType": "requirement",
+      "value": 30,
+      "unit": "people",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "30 people need medical assistance."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "30 people need medical assistance."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ],
+      "required": 30
+    },
+    {
+      "id": "fact-940f22ca-fd75-4360-96aa-5de615b060b4",
+      "category": "transport",
+      "name": "transport",
+      "resourceName": null,
+      "resourceType": "rescue vehicle",
+      "description": "One rescue vehicle is temporarily out of service.",
+      "location": "Village Hassan Abdal",
+      "recordType": "context",
+      "value": 1,
+      "unit": "vehicle",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "One rescue vehicle is temporarily out of service."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "One rescue vehicle is temporarily out of service."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ]
+    },
+    {
+      "id": "fact-386fe770-7ee1-44da-bfab-3e63fb1da2b0",
+      "category": "volunteers",
+      "name": "volunteers",
+      "resourceName": null,
+      "resourceType": "volunteers",
+      "description": "12 volunteers are currently available.",
+      "location": "Village Hassan Abdal",
+      "recordType": "available_resource",
+      "value": 12,
+      "unit": "volunteers",
+      "source": "Manual entry",
+      "sourceAuthority": null,
+      "timestamp": "04 December 2026",
+      "confidence": 0.9,
+      "isApproximate": false,
+      "evidence": [
+        "12 volunteers are currently available."
+      ],
+      "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+      "sourceReferences": [
+        {
+          "source": "Manual entry",
+          "sourceAuthority": null,
+          "timestamp": "04 December 2026",
+          "confidence": 0.9,
+          "isApproximate": false,
+          "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+          "evidence": [
+            "12 volunteers are currently available."
+          ],
+          "isCorrection": false,
+          "isOutdated": false,
+          "supersedesMessageIds": []
+        }
+      ],
+      "available": 12
     }
   ],
   "budget": {
@@ -849,12 +927,14 @@
     "totalAllocated": null,
     "remaining": null
   },
-  "sourceFactCount": 6,
-  "planningFactCount": 6,
-  "unresolvedConflictCount": 0,
+  "sourceFactCount": 13,
+  "planningFactCount": 3,
+  "unresolvedConflictCount": 5,
   "planningAssumptions": [
     "No daily resource quantities or activities are scheduled because source facts do not specify day-by-day assignments.",
-    "No verified volunteers information is available from stored facts."
+    "No verified shelter information is available from stored facts.",
+    "No verified food information is available from stored facts.",
+    "No verified medical information is available from stored facts."
   ],
   "validation": {
     "valid": false,
@@ -874,7 +954,9 @@
       "Day-by-day transport requirements, availability, and assignments.",
       "Day-by-day volunteers requirements, availability, and assignments.",
       "Verified operational activities and their scheduled days.",
-      "Verified volunteers requirements, availability, and source records.",
+      "Verified shelter requirements, availability, and source records.",
+      "Verified food requirements, availability, and source records.",
+      "Verified medical requirements, availability, and source records.",
       "Reported budget amount and currency."
     ]
   },

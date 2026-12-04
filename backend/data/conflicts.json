@@ -1,1 +1,577 @@
-[]
+[
+  {
+    "category": "population",
+    "resourceType": "families",
+    "location": "Village Hassan Abdal",
+    "resourceName": "affected families",
+    "unit": "families",
+    "recordType": "context",
+    "firstReportedValue": 150,
+    "conflictingValue": 230,
+    "firstSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": "Rescue Team",
+        "timestamp": null,
+        "confidence": 0.9,
+        "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+        "evidence": [
+          "Approximately 150 families are affected by flooding."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": [],
+        "isApproximate": true
+      }
+    ],
+    "conflictingSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": null,
+        "timestamp": "04 December 2026",
+        "confidence": 0.9,
+        "isApproximate": true,
+        "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+        "evidence": [
+          "Approximately 230 families are now affected, not 200."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": []
+      }
+    ],
+    "firstSource": "manual entry",
+    "conflictingSource": "manual entry",
+    "firstTimestamp": null,
+    "conflictingTimestamp": "04 December 2026",
+    "firstAuthority": "Rescue Team",
+    "conflictingAuthority": "unknown",
+    "firstConfidence": 0.9,
+    "conflictingConfidence": 0.9,
+    "claims": [
+      {
+        "value": 150,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": "Rescue Team",
+            "timestamp": null,
+            "confidence": 0.9,
+            "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+            "evidence": [
+              "Approximately 150 families are affected by flooding."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": [],
+            "isApproximate": true
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [],
+        "latestTimestamp": null,
+        "evidence": [
+          "Approximately 150 families are affected by flooding."
+        ]
+      },
+      {
+        "value": 230,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": null,
+            "timestamp": "04 December 2026",
+            "confidence": 0.9,
+            "isApproximate": true,
+            "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+            "evidence": [
+              "Approximately 230 families are now affected, not 200."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": []
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [
+          "04 December 2026"
+        ],
+        "latestTimestamp": "04 December 2026",
+        "evidence": [
+          "Approximately 230 families are now affected, not 200."
+        ]
+      }
+    ],
+    "selectedValue": null,
+    "rejectedValue": null,
+    "resolutionExplanation": "Evidence is insufficient to choose safely. Authority, supporting evidence, confidence, and timestamps were retained; recency alone is not decisive.",
+    "status": "unresolved",
+    "updatedAt": "2026-12-04T09:37:44.541Z",
+    "id": "conflict-8df2e210-d81d-4dce-8b07-9e511183b5a6",
+    "createdAt": "2026-12-04T09:37:44.543Z"
+  },
+  {
+    "category": "shelter",
+    "resourceType": "shelter",
+    "location": "Village Hassan Abdal",
+    "resourceName": "shelter",
+    "unit": "families",
+    "recordType": "requirement",
+    "firstReportedValue": 60,
+    "conflictingValue": 95,
+    "firstSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": "Rescue Team",
+        "timestamp": null,
+        "confidence": 0.9,
+        "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+        "evidence": [
+          "Around 60 families need immediate shelter."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": [],
+        "isApproximate": true
+      }
+    ],
+    "conflictingSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": null,
+        "timestamp": "04 December 2026",
+        "confidence": 0.9,
+        "isApproximate": true,
+        "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+        "evidence": [
+          "Around 95 families need immediate shelter."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": []
+      }
+    ],
+    "firstSource": "manual entry",
+    "conflictingSource": "manual entry",
+    "firstTimestamp": null,
+    "conflictingTimestamp": "04 December 2026",
+    "firstAuthority": "Rescue Team",
+    "conflictingAuthority": "unknown",
+    "firstConfidence": 0.9,
+    "conflictingConfidence": 0.9,
+    "claims": [
+      {
+        "value": 60,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": "Rescue Team",
+            "timestamp": null,
+            "confidence": 0.9,
+            "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+            "evidence": [
+              "Around 60 families need immediate shelter."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": [],
+            "isApproximate": true
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [],
+        "latestTimestamp": null,
+        "evidence": [
+          "Around 60 families need immediate shelter."
+        ]
+      },
+      {
+        "value": 95,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": null,
+            "timestamp": "04 December 2026",
+            "confidence": 0.9,
+            "isApproximate": true,
+            "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+            "evidence": [
+              "Around 95 families need immediate shelter."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": []
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [
+          "04 December 2026"
+        ],
+        "latestTimestamp": "04 December 2026",
+        "evidence": [
+          "Around 95 families need immediate shelter."
+        ]
+      }
+    ],
+    "selectedValue": null,
+    "rejectedValue": null,
+    "resolutionExplanation": "Evidence is insufficient to choose safely. Authority, supporting evidence, confidence, and timestamps were retained; recency alone is not decisive.",
+    "status": "unresolved",
+    "updatedAt": "2026-12-04T09:37:44.542Z",
+    "id": "conflict-81239ee0-1737-4712-a49d-114ed2c4a457",
+    "createdAt": "2026-12-04T09:37:44.543Z"
+  },
+  {
+    "category": "shelter",
+    "resourceType": "school building",
+    "location": "Village Hassan Abdal",
+    "resourceName": "school building",
+    "unit": "families",
+    "recordType": "available_resource",
+    "firstReportedValue": 80,
+    "conflictingValue": 70,
+    "firstSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": "Rescue Team",
+        "timestamp": null,
+        "confidence": 0.9,
+        "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+        "evidence": [
+          "One school building is available with a capacity\nof 80 families."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": [],
+        "isApproximate": false
+      }
+    ],
+    "conflictingSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": null,
+        "timestamp": "04 December 2026",
+        "confidence": 0.9,
+        "isApproximate": false,
+        "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+        "evidence": [
+          "The government school can accommodate only 70 families because two classrooms are damaged."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": []
+      }
+    ],
+    "firstSource": "manual entry",
+    "conflictingSource": "manual entry",
+    "firstTimestamp": null,
+    "conflictingTimestamp": "04 December 2026",
+    "firstAuthority": "Rescue Team",
+    "conflictingAuthority": "unknown",
+    "firstConfidence": 0.9,
+    "conflictingConfidence": 0.9,
+    "claims": [
+      {
+        "value": 80,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": "Rescue Team",
+            "timestamp": null,
+            "confidence": 0.9,
+            "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+            "evidence": [
+              "One school building is available with a capacity\nof 80 families."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": [],
+            "isApproximate": false
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [],
+        "latestTimestamp": null,
+        "evidence": [
+          "One school building is available with a capacity\nof 80 families."
+        ]
+      },
+      {
+        "value": 70,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": null,
+            "timestamp": "04 December 2026",
+            "confidence": 0.9,
+            "isApproximate": false,
+            "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+            "evidence": [
+              "The government school can accommodate only 70 families because two classrooms are damaged."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": []
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [
+          "04 December 2026"
+        ],
+        "latestTimestamp": "04 December 2026",
+        "evidence": [
+          "The government school can accommodate only 70 families because two classrooms are damaged."
+        ]
+      }
+    ],
+    "selectedValue": null,
+    "rejectedValue": null,
+    "resolutionExplanation": "Evidence is insufficient to choose safely. Authority, supporting evidence, confidence, and timestamps were retained; recency alone is not decisive.",
+    "status": "unresolved",
+    "updatedAt": "2026-12-04T09:37:44.542Z",
+    "id": "conflict-ed6fd4ff-36d1-4221-9485-c5826f72ed65",
+    "createdAt": "2026-12-04T09:37:44.543Z"
+  },
+  {
+    "category": "food",
+    "resourceType": "food packages",
+    "location": "Village Hassan Abdal",
+    "resourceName": "food packages",
+    "unit": "packages",
+    "recordType": "available_resource",
+    "firstReportedValue": 500,
+    "conflictingValue": 450,
+    "firstSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": "Rescue Team",
+        "timestamp": null,
+        "confidence": 0.9,
+        "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+        "evidence": [
+          "500 food packages."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": [],
+        "isApproximate": false
+      }
+    ],
+    "conflictingSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": null,
+        "timestamp": "04 December 2026",
+        "confidence": 0.9,
+        "isApproximate": false,
+        "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+        "evidence": [
+          "Only 450 food packages remain available."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": []
+      }
+    ],
+    "firstSource": "manual entry",
+    "conflictingSource": "manual entry",
+    "firstTimestamp": null,
+    "conflictingTimestamp": "04 December 2026",
+    "firstAuthority": "Rescue Team",
+    "conflictingAuthority": "unknown",
+    "firstConfidence": 0.9,
+    "conflictingConfidence": 0.9,
+    "claims": [
+      {
+        "value": 500,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": "Rescue Team",
+            "timestamp": null,
+            "confidence": 0.9,
+            "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+            "evidence": [
+              "500 food packages."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": [],
+            "isApproximate": false
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [],
+        "latestTimestamp": null,
+        "evidence": [
+          "500 food packages."
+        ]
+      },
+      {
+        "value": 450,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": null,
+            "timestamp": "04 December 2026",
+            "confidence": 0.9,
+            "isApproximate": false,
+            "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+            "evidence": [
+              "Only 450 food packages remain available."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": []
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [
+          "04 December 2026"
+        ],
+        "latestTimestamp": "04 December 2026",
+        "evidence": [
+          "Only 450 food packages remain available."
+        ]
+      }
+    ],
+    "selectedValue": null,
+    "rejectedValue": null,
+    "resolutionExplanation": "Evidence is insufficient to choose safely. Authority, supporting evidence, confidence, and timestamps were retained; recency alone is not decisive.",
+    "status": "unresolved",
+    "updatedAt": "2026-12-04T09:37:44.542Z",
+    "id": "conflict-8ea8b71b-2f39-4500-9311-2ed9fb7e3278",
+    "createdAt": "2026-12-04T09:37:44.543Z"
+  },
+  {
+    "category": "medical",
+    "resourceType": "medical attention",
+    "location": "Village Hassan Abdal",
+    "resourceName": "injured people",
+    "unit": "people",
+    "recordType": "requirement",
+    "firstReportedValue": 20,
+    "conflictingValue": 30,
+    "firstSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": "Rescue Team",
+        "timestamp": null,
+        "confidence": 0.9,
+        "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+        "evidence": [
+          "20 injured people need medical attention."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": [],
+        "isApproximate": false
+      }
+    ],
+    "conflictingSources": [
+      {
+        "source": "Manual entry",
+        "sourceAuthority": null,
+        "timestamp": "04 December 2026",
+        "confidence": 0.9,
+        "isApproximate": false,
+        "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+        "evidence": [
+          "30 people need medical assistance."
+        ],
+        "isCorrection": false,
+        "isOutdated": false,
+        "supersedesMessageIds": []
+      }
+    ],
+    "firstSource": "manual entry",
+    "conflictingSource": "manual entry",
+    "firstTimestamp": null,
+    "conflictingTimestamp": "04 December 2026",
+    "firstAuthority": "Rescue Team",
+    "conflictingAuthority": "unknown",
+    "firstConfidence": 0.9,
+    "conflictingConfidence": 0.9,
+    "claims": [
+      {
+        "value": 20,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": "Rescue Team",
+            "timestamp": null,
+            "confidence": 0.9,
+            "messageId": "message-9ba74521-3452-4409-87ed-11dac0895aa4",
+            "evidence": [
+              "20 injured people need medical attention."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": [],
+            "isApproximate": false
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [],
+        "latestTimestamp": null,
+        "evidence": [
+          "20 injured people need medical attention."
+        ]
+      },
+      {
+        "value": 30,
+        "sources": [
+          {
+            "source": "Manual entry",
+            "sourceAuthority": null,
+            "timestamp": "04 December 2026",
+            "confidence": 0.9,
+            "isApproximate": false,
+            "messageId": "message-4afd8823-3e5e-49d2-a3e8-18f2d4deaac0",
+            "evidence": [
+              "30 people need medical assistance."
+            ],
+            "isCorrection": false,
+            "isOutdated": false,
+            "supersedesMessageIds": []
+          }
+        ],
+        "independentSourceCount": 1,
+        "authorityScore": 0,
+        "confidence": 0.9,
+        "timestamps": [
+          "04 December 2026"
+        ],
+        "latestTimestamp": "04 December 2026",
+        "evidence": [
+          "30 people need medical assistance."
+        ]
+      }
+    ],
+    "selectedValue": null,
+    "rejectedValue": null,
+    "resolutionExplanation": "Evidence is insufficient to choose safely. Authority, supporting evidence, confidence, and timestamps were retained; recency alone is not decisive.",
+    "status": "unresolved",
+    "updatedAt": "2026-12-04T09:37:44.542Z",
+    "id": "conflict-4ca969cc-49e8-4a99-bce4-d9da62fbdd3b",
+    "createdAt": "2026-12-04T09:37:44.543Z"
+  }
+]

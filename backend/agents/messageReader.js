@@ -1,15 +1,30 @@
 const { generateAIResponse } = require("../utils/gemini");
+const { updateTrace } = require("../utils/traceStore");
 
 function parseJSONResponse(text) {
-  const normalized = String(text || "")
-    .trim()
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "");
+  const response = String(text || "").replace(/^\uFEFF/, "").trim();
+  const fencedJSON = response.match(
+    /^```(?:json)?[ \t]*\r?\n?([\s\S]*?)\r?\n?```$/i,
+  );
+  const normalized = (fencedJSON ? fencedJSON[1] : response).trim();
 
   try {
     return JSON.parse(normalized);
   } catch (error) {
-    throw new Error(`Gemini returned malformed JSON: ${error.message}`);
+    const position = error.message.match(/position\s+(\d+)/i);
+    const offset = position ? Number(position[1]) : null;
+    const line =
+      offset === null ? null : normalized.slice(0, offset).split("\n").length;
+    const column =
+      offset === null
+        ? null
+        : offset - normalized.lastIndexOf("\n", Math.max(offset - 1, 0));
+    const location =
+      line === null ? "" : ` at line ${line}, column ${column}`;
+    const preview = normalized.slice(0, 180).replace(/\s+/g, " ");
+    throw new Error(
+      `Gemini returned malformed JSON${location}: ${error.message}. Response begins: ${JSON.stringify(preview)}`,
+    );
   }
 }
 
@@ -195,14 +210,30 @@ async function extractFacts(messages) {
   ].join("\n");
 
   const result = await generateAIResponse(prompt, "message-fact-extraction");
-  const parsed = parseJSONResponse(result.text);
-  const rawFacts = Array.isArray(parsed) ? parsed : parsed?.facts;
+  try {
+    const parsed = parseJSONResponse(result.text);
+    const rawFacts = Array.isArray(parsed) ? parsed : parsed?.facts;
 
-  if (!Array.isArray(rawFacts)) {
-    throw new Error("Gemini JSON did not contain a facts array.");
+    if (!Array.isArray(rawFacts)) {
+      throw new Error("Gemini JSON did not contain a facts array.");
+    }
+
+    return rawFacts.map((fact) => normalizeFact(fact, knownMessages));
+  } catch (error) {
+    if (result.traceId) {
+      try {
+        await updateTrace(result.traceId, {
+          status: "failed",
+          error: `Fact extraction response rejected: ${error.message}`,
+        });
+      } catch (traceError) {
+        throw new Error(
+          `${error.message}; failed to save extraction failure details: ${traceError.message}`,
+        );
+      }
+    }
+    throw error;
   }
-
-  return rawFacts.map((fact) => normalizeFact(fact, knownMessages));
 }
 
 module.exports = { extractFacts, normalizeFact, parseJSONResponse };

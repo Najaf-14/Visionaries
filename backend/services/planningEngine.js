@@ -1,7 +1,7 @@
 const path = require("path");
 const { writeJSON } = require("../utils/fileWriter");
 const { getAllFacts } = require("./factManager");
-const { getConflicts } = require("./conflictResolver");
+const { claimKey, getConflicts, valueKey } = require("./conflictResolver");
 const { validatePlan } = require("./constraintValidator");
 
 const PLAN_FILE = path.join(__dirname, "../data/currentPlan.json");
@@ -50,25 +50,11 @@ function factRole(fact) {
 }
 
 function conflictKey(conflict) {
-  return JSON.stringify([
-    normalize(conflict.category),
-    normalize(conflict.location),
-    normalize(conflict.resourceName),
-    normalize(conflict.unit),
-    normalize(conflict.recordType),
-    normalize(conflict.resourceType || conflict.category),
-  ]);
+  return claimKey(conflict);
 }
 
 function factConflictKey(fact) {
-  return JSON.stringify([
-    normalize(fact.category),
-    normalize(fact.location),
-    normalize(fact.resourceName),
-    normalize(fact.unit),
-    normalize(fact.recordType),
-    normalize(fact.resourceType || fact.category),
-  ]);
+  return claimKey(fact);
 }
 
 function filterConflictedFacts(facts, conflicts) {
@@ -78,7 +64,7 @@ function filterConflictedFacts(facts, conflicts) {
     if (!conflict) return true;
     if (conflict.status === "unresolved") return false;
     if (conflict.status === "resolved") {
-      return JSON.stringify(fact.value) === JSON.stringify(conflict.selectedValue);
+      return valueKey(fact.value) === valueKey(conflict.selectedValue);
     }
     return true;
   });
