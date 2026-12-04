@@ -9,6 +9,13 @@ import {
   Legend,
 } from "recharts";
 
+const tooltipStyle = {
+  backgroundColor: "rgba(29, 22, 25, 0.96)",
+  border: "1px solid rgba(255, 255, 255, 0.12)",
+  borderRadius: "12px",
+  color: "#F5F1F1",
+};
+
 function ResourceChart({ data = [] }) {
   const validData = data.filter(
     (item) =>
@@ -41,23 +48,23 @@ function ResourceChart({ data = [] }) {
               data={validData}
               margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#EAE2E2" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.10)" />
 
               <XAxis
                 dataKey="resource"
-                tick={{ fill: "#756C70", fontSize: 11 }}
+                tick={{ fill: "#B0A6AA", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <YAxis
-                tick={{ fill: "#756C70", fontSize: 11 }}
+                tick={{ fill: "#B0A6AA", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
-              <Tooltip />
-              <Legend />
+              <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#F5F1F1" }} itemStyle={{ color: "#D6CBD0" }} />
+              <Legend wrapperStyle={{ color: "#D6CBD0", fontSize: 11 }} />
 
               <Bar
                 dataKey="available"
@@ -69,7 +76,7 @@ function ResourceChart({ data = [] }) {
               <Bar
                 dataKey="allocated"
                 name="Allocated"
-                fill="#4A342F"
+                fill="#C4B0B4"
                 radius={[5, 5, 0, 0]}
                 isAnimationActive
                 animationDuration={450}

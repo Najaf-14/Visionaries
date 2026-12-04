@@ -10,6 +10,13 @@ import {
 
 import formatCurrency from "../../utils/formatCurrency";
 
+const tooltipStyle = {
+  backgroundColor: "rgba(29, 22, 25, 0.96)",
+  border: "1px solid rgba(255, 255, 255, 0.12)",
+  borderRadius: "12px",
+  color: "#F5F1F1",
+};
+
 function BudgetChart({ data = [], currency }) {
   const validData = data.filter(
     (item) =>
@@ -41,28 +48,31 @@ function BudgetChart({ data = [], currency }) {
               data={validData}
               margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#EAE2E2" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.10)" />
 
               <XAxis
                 dataKey="category"
-                tick={{ fill: "#756C70", fontSize: 11 }}
+                tick={{ fill: "#B0A6AA", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <YAxis
-                tick={{ fill: "#756C70", fontSize: 11 }}
+                tick={{ fill: "#B0A6AA", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
 
               <Tooltip
+                contentStyle={tooltipStyle}
+                labelStyle={{ color: "#F5F1F1" }}
+                itemStyle={{ color: "#D6CBD0" }}
                 formatter={(value) => [formatCurrency(value, currency), "Amount"]}
               />
 
               <Bar
                 dataKey="amount"
-                fill="#4A342F"
+                fill="#C4B0B4"
                 radius={[6, 6, 0, 0]}
                 barSize={38}
                 isAnimationActive

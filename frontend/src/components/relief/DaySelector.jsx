@@ -16,10 +16,8 @@ function DaySelector({ days = [], selectedDay, onSelect }) {
             type="button"
             key={dayValue ?? index}
             onClick={() => onSelect?.(dayValue)}
-            className={`min-w-110px rounded-xl border px-5 py-3 text-left transition ${
-              isActive
-                ? "border-[#4A342F] bg-[#4A342F] text-white"
-                : "border-[#E8DFDF] bg-white text-[#62565F] hover:border-[#9F95A6]"
+            className={`day-selector-button min-w-110px rounded-xl border px-5 py-3 text-left transition ${
+              isActive ? "day-selector-button-active" : ""
             }`}
           >
             <p className="text-sm font-semibold">{label}</p>

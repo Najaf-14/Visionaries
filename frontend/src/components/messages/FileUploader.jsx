@@ -67,7 +67,7 @@ function FileUploader({ onUpload, loading = false }) {
             fileInputRef.current?.click();
           }
         }}
-        className="border-2 border-dashed border-[#C4B0B4] rounded-xl p-8 text-center cursor-pointer hover:bg-[#FAF8F8] transition"
+        className="upload-dropzone border-2 border-dashed border-[#C4B0B4] rounded-xl p-8 text-center cursor-pointer hover:bg-[#FAF8F8] transition"
       >
         <UploadCloud size={32} className="mx-auto text-[#9F95A6] mb-3" />
 
